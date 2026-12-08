@@ -7,1835 +7,669 @@
 <title>DEBTLINE OS</title>
 
 <style>
-:root {
-  --bg: #080e1b;
-  --panel: #111b2d;
-  --panel2: #17243a;
-  --panel3: #1d2c43;
-  --blue: #3988ff;
-  --blue2: #1762d5;
-  --text: #edf4ff;
-  --muted: #8fa3c0;
-  --border: rgba(155,185,230,.13);
-  --green: #39d99a;
-  --red: #ff657b;
-  --yellow: #f5bd55;
+:root{
+  --bg:#080e1b;--panel:#111b2d;--blue:#3988ff;
+  --text:#edf4ff;--muted:#8fa3c0;
+  --border:rgba(155,185,230,.13);
+  --green:#39d99a;--red:#ff657b;--yellow:#f5bd55;
 }
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);user-select:none}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
 
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  overflow:hidden;
-  font-family: "Segoe UI", Arial, sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  user-select:none;
+/* START */
+#startScreen{
+ position:fixed;inset:0;z-index:10000;display:flex;
+ align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at 70% 20%,#174b86,transparent 40%),
+ radial-gradient(ellipse at 20% 90%,#102d5c,transparent 45%),#070d19
 }
-
-button { font:inherit; cursor:pointer; }
-.hidden { display:none !important; }
-
-/* START SCREEN */
-
-#startScreen {
-  position:fixed;
-  inset:0;
-  z-index:10000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:
-    radial-gradient(ellipse at 70% 20%,#174b86 0%,transparent 40%),
-    radial-gradient(ellipse at 20% 90%,#102d5c 0%,transparent 45%),
-    #070d19;
-}
-
-.start-card {
-  width:min(470px,92vw);
-  padding:40px;
-  background:rgba(13,25,44,.94);
-  border:1px solid #314c72;
-  border-radius:20px;
-  box-shadow:0 30px 100px #0009;
-}
-
-.logo {
-  font-size:42px;
-  font-weight:800;
-  letter-spacing:7px;
-}
-
-.subtitle {
-  color:#65aaff;
-  letter-spacing:3px;
-  font-size:10px;
-  margin-top:5px;
-  margin-bottom:30px;
-}
-
-.start-card p { color:var(--muted); }
-
-.difficulty {
-  width:100%;
-  padding:14px 16px;
-  margin:5px 0;
-  text-align:left;
-  color:var(--text);
-  background:#14243b;
-  border:1px solid #304762;
-  border-radius:10px;
-  transition:.15s;
-}
-
-.difficulty:hover,.difficulty.selected {
-  background:#1b3c69;
-  border-color:#438fff;
-}
-
-#startGame {
-  width:100%;
-  padding:15px;
-  margin-top:20px;
-  color:white;
-  font-weight:700;
-  border:0;
-  border-radius:10px;
-  background:linear-gradient(110deg,#2778f5,#1451bb);
-  box-shadow:0 5px 20px #1762d544;
-}
-
-#startGame:hover { filter:brightness(1.15); }
+.start-card{width:min(470px,92vw);padding:40px;background:#0d192cf2;border:1px solid #314c72;border-radius:20px;box-shadow:0 30px 100px #0009}
+.logo{font-size:42px;font-weight:800;letter-spacing:7px}
+.subtitle{color:#65aaff;letter-spacing:3px;font-size:10px;margin:5px 0 30px}
+.start-card p{color:var(--muted)}
+.difficulty{width:100%;padding:14px 16px;margin:5px 0;text-align:left;color:var(--text);background:#14243b;border:1px solid #304762;border-radius:10px}
+.difficulty:hover,.difficulty.selected{background:#1b3c69;border-color:#438fff}
+#startGame{width:100%;padding:15px;margin-top:20px;color:white;font-weight:700;border:0;border-radius:10px;background:linear-gradient(110deg,#2778f5,#1451bb)}
 
 /* DESKTOP */
-
-#desktop {
-  position:fixed;
-  inset:0 0 64px 0;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 80% 75%,#153d70 0%,transparent 35%),
-    radial-gradient(ellipse at 15% 15%,#122b50 0%,transparent 40%),
-    linear-gradient(135deg,#080f1e,#0b172b 55%,#101d35);
-}
-
-#desktop::before {
-  content:"";
-  position:absolute;
-  width:600px;
-  height:600px;
-  border-radius:50%;
-  right:8%;
-  top:12%;
-  background:radial-gradient(circle,#2475c522,transparent 70%);
-  pointer-events:none;
-}
-
-#topbar {
-  position:absolute;
-  left:20px;
-  right:20px;
-  top:17px;
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:20px;
-  z-index:2;
-  pointer-events:none;
-}
-
-#survivalPanel {
-  width:245px;
-  padding:15px;
-  background:rgba(14,27,46,.84);
-  border:1px solid var(--border);
-  border-radius:14px;
-  backdrop-filter:blur(20px);
-  box-shadow:0 8px 30px #0003;
-  pointer-events:auto;
-}
-
-.panel-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:13px;
-}
-
-.panel-heading strong {
-  font-size:11px;
-  letter-spacing:1.5px;
-}
-
-.panel-heading span {
-  color:var(--muted);
-  font-size:9px;
-}
-
-.stat-row { margin:11px 0; }
-
-.stat-info {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:6px;
-  font-size:11px;
-}
-
-.stat-name {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  color:#dce8f8;
-}
-
-.stat-symbol {
-  width:22px;
-  height:22px;
-  display:grid;
-  place-items:center;
-  background:#ffffff0d;
-  border-radius:7px;
-  font-size:12px;
-}
-
-.stat-value {
-  color:#c6d5e9;
-  font-weight:600;
-}
-
-.stat-track {
-  height:5px;
-  background:#29384e;
-  border-radius:10px;
-  overflow:hidden;
-}
-
-.stat-fill {
-  height:100%;
-  border-radius:10px;
-  transition:width .3s;
-}
-
-#desktopInfo {
-  margin-top:5px;
-  padding:13px 17px;
-  background:rgba(14,27,46,.78);
-  border:1px solid var(--border);
-  border-radius:13px;
-  text-align:right;
-  backdrop-filter:blur(20px);
-  pointer-events:auto;
-}
-
-#desktopInfo .info-title {
-  color:#8da6c9;
-  font-size:9px;
-  letter-spacing:2px;
-}
-
-#desktopInfo strong {
-  display:block;
-  font-size:18px;
-  margin-top:4px;
-}
-
-#desktopInfo small {
-  color:var(--muted);
-  font-size:10px;
-}
-
-#icons {
-  position:absolute;
-  top:195px;
-  left:18px;
-  display:grid;
-  grid-template-columns:repeat(2,90px);
-  grid-auto-rows:100px;
-  gap:5px;
-  z-index:1;
-}
-
-.desktop-icon {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  border:1px solid transparent;
-  border-radius:11px;
-  color:#e7f0ff;
-  cursor:pointer;
-  transition:.15s;
-}
-
-.desktop-icon:hover {
-  background:#ffffff12;
-  border-color:#ffffff20;
-}
-
-.desktop-icon .emoji {
-  font-size:29px;
-  filter:drop-shadow(0 3px 5px #0007);
-}
-
-.desktop-icon span:last-child {
-  font-size:11px;
-  text-shadow:0 2px 5px #000;
-}
-
-#desktopWatermark {
-  position:absolute;
-  right:27px;
-  bottom:25px;
-  text-align:right;
-  color:#ffffff38;
-  letter-spacing:4px;
-  font-size:11px;
-}
+#desktop{position:fixed;inset:0 0 64px;overflow:hidden;background:radial-gradient(ellipse at 80% 75%,#153d70,transparent 35%),radial-gradient(ellipse at 15% 15%,#122b50,transparent 40%),linear-gradient(135deg,#080f1e,#0b172b 55%,#101d35)}
+#topbar{position:absolute;left:20px;right:20px;top:17px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;z-index:2;pointer-events:none}
+#survivalPanel{width:245px;padding:15px;background:#0e1b2ed9;border:1px solid var(--border);border-radius:14px;backdrop-filter:blur(20px);pointer-events:auto}
+.panel-heading{display:flex;justify-content:space-between;margin-bottom:13px}
+.panel-heading strong{font-size:11px;letter-spacing:1.5px}
+.panel-heading span{color:var(--muted);font-size:9px}
+.stat-row{margin:11px 0}
+.stat-info{display:flex;justify-content:space-between;margin-bottom:6px;font-size:11px}
+.stat-name{display:flex;align-items:center;gap:8px}
+.stat-symbol{width:22px;height:22px;display:grid;place-items:center;background:#ffffff0d;border-radius:7px}
+.stat-track{height:5px;background:#29384e;border-radius:10px;overflow:hidden}
+.stat-fill{height:100%;border-radius:10px;transition:width .3s}
+.stat-value{color:#c6d5e9;font-weight:600}
+#desktopInfo{margin-top:5px;padding:13px 17px;background:#0e1b2ec9;border:1px solid var(--border);border-radius:13px;text-align:right;backdrop-filter:blur(20px);pointer-events:auto}
+.info-title{color:#8da6c9;font-size:9px;letter-spacing:2px}
+#desktopInfo strong{display:block;font-size:18px;margin-top:4px}
+#desktopInfo small{color:var(--muted);font-size:10px}
+#icons{position:absolute;top:195px;left:18px;display:grid;grid-template-columns:repeat(2,90px);grid-auto-rows:100px;gap:5px;z-index:1}
+.desktop-icon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:11px;color:#e7f0ff;cursor:pointer}
+.desktop-icon:hover{background:#ffffff12;border-color:#ffffff20}
+.desktop-icon .emoji{font-size:29px;filter:drop-shadow(0 3px 5px #0007)}
+.desktop-icon span:last-child{font-size:11px;text-shadow:0 2px 5px #000}
+#desktopWatermark{position:absolute;right:27px;bottom:25px;color:#ffffff38;letter-spacing:4px;font-size:11px}
 
 /* TASKBAR */
-
-#taskbar {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  height:64px;
-  z-index:9000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:rgba(9,17,30,.88);
-  border-top:1px solid #ffffff12;
-  backdrop-filter:blur(25px);
-}
-
-#taskbarCenter {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  max-width:75%;
-}
-
-#startButton,.task-app {
-  height:43px;
-  min-width:43px;
-  padding:0 12px;
-  border:1px solid transparent;
-  border-radius:10px;
-  color:#e8f1ff;
-  background:transparent;
-  font-size:19px;
-  transition:.15s;
-}
-
-#startButton:hover,.task-app:hover {
-  background:#ffffff15;
-}
-
-.task-app {
-  font-size:14px;
-  min-width:44px;
-  max-width:145px;
-}
-
-.task-app.active {
-  background:#ffffff17;
-  border-color:#ffffff20;
-}
-
-#clock {
-  position:absolute;
-  right:17px;
-  top:9px;
-  height:45px;
-  min-width:80px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  border-radius:9px;
-  font-size:11px;
-  color:#e5efff;
-}
-
-#clock:hover { background:#ffffff12; }
+#taskbar{position:fixed;bottom:0;left:0;right:0;height:64px;z-index:9000;display:flex;align-items:center;justify-content:center;background:#09111ee0;border-top:1px solid #ffffff12;backdrop-filter:blur(25px)}
+#taskbarCenter{display:flex;align-items:center;gap:7px;max-width:75%}
+#startButton,.task-app{height:43px;min-width:43px;padding:0 12px;border:1px solid transparent;border-radius:10px;color:#e8f1ff;background:transparent;font-size:19px}
+#startButton:hover,.task-app:hover{background:#ffffff15}
+.task-app{font-size:14px;min-width:44px;max-width:145px}
+.task-app.active{background:#ffffff17;border-color:#ffffff20}
+#clock{position:absolute;right:17px;top:9px;height:45px;min-width:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:9px;font-size:11px}
+#clock:hover{background:#ffffff12}
 
 /* START MENU */
-
-#startMenu {
-  position:fixed;
-  z-index:9500;
-  bottom:73px;
-  left:50%;
-  transform:translateX(-50%);
-  width:min(540px,94vw);
-  padding:24px;
-  border:1px solid #ffffff1b;
-  border-radius:17px;
-  background:rgba(17,29,48,.96);
-  box-shadow:0 25px 80px #0009;
-  backdrop-filter:blur(30px);
-}
-
-.menu-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:22px;
-}
-
-.menu-top strong { font-size:15px; }
-.menu-top small { color:var(--muted); }
-
-#menuItems {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-}
-
-.menu-item {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  padding:15px 4px;
-  border-radius:10px;
-  cursor:pointer;
-  color:#eaf2ff;
-}
-
-.menu-item:hover { background:#ffffff12; }
-.menu-item span { font-size:25px; }
-.menu-item b { font-size:11px; font-weight:500; }
-
-.menu-footer {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:20px;
-  padding-top:15px;
-  border-top:1px solid var(--border);
-}
-
-.menu-footer button {
-  background:#243751;
-  color:white;
-  border:1px solid #405575;
-  border-radius:8px;
-  padding:8px 12px;
-}
+#startMenu{position:fixed;z-index:9500;bottom:73px;left:50%;transform:translateX(-50%);width:min(540px,94vw);padding:24px;border:1px solid #ffffff1b;border-radius:17px;background:#111d30f5;box-shadow:0 25px 80px #0009;backdrop-filter:blur(30px)}
+.menu-top{display:flex;justify-content:space-between;margin-bottom:22px}
+.menu-top small{color:var(--muted)}
+#menuItems{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.menu-item{display:flex;flex-direction:column;align-items:center;gap:9px;padding:15px 4px;border-radius:10px;cursor:pointer}
+.menu-item:hover{background:#ffffff12}
+.menu-item span{font-size:25px}
+.menu-item b{font-size:11px;font-weight:500}
+.menu-footer{display:flex;justify-content:space-between;margin-top:20px;padding-top:15px;border-top:1px solid var(--border)}
+.menu-footer button{background:#243751;color:white;border:1px solid #405575;border-radius:8px;padding:8px 12px}
 
 /* WINDOWS */
+.game-window{position:absolute;left:170px;top:75px;width:760px;height:540px;max-width:calc(100vw - 20px);max-height:calc(100% - 15px);min-width:300px;min-height:200px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff24;border-radius:13px;background:#111c2e;box-shadow:0 25px 80px #0009}
+.titlebar{height:45px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 17px;background:#17263b;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;cursor:move}
+.titlebar-title{display:flex;align-items:center;gap:10px}
+.titlebar-title span:first-child{font-size:17px}
+.window-controls{display:flex;gap:5px}
+.win-control{width:29px;height:27px;border:0;border-radius:6px;color:#cbd9ed;background:transparent}
+.win-control:hover{background:#ffffff18}
+.win-control.close:hover{background:#d83c50;color:white}
+.window-content{flex:1;overflow:auto;background:#0d1728;color:var(--text);user-select:text}
+.window-status{height:25px;display:flex;align-items:center;padding:0 13px;color:#7288a7;background:#111d30;border-top:1px solid var(--border);flex-shrink:0;font-size:10px}
 
-.game-window {
-  position:absolute;
-  left:170px;
-  top:75px;
-  width:720px;
-  height:510px;
-  max-width:calc(100vw - 20px);
-  max-height:calc(100% - 15px);
-  min-width:300px;
-  min-height:200px;
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-  border:1px solid #ffffff24;
-  border-radius:13px;
-  background:#111c2e;
-  box-shadow:0 25px 80px #0009;
-}
+/* GENERAL APP COMPONENTS */
+.app-shell{min-height:100%;padding:24px}
+.app-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.app-heading h2{margin:0;font-size:23px}
+.app-heading p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.app-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{padding:17px;background:linear-gradient(145deg,#17263b,#121e30);border:1px solid var(--border);border-radius:12px}
+.card-label{color:#8da3c1;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.card-value{margin-top:9px;font-size:25px;font-weight:700}
+.card-note{margin-top:7px;color:var(--muted);font-size:11px}
+.positive{color:var(--green)}.negative{color:var(--red)}.warning{color:var(--yellow)}
+.section-title{margin:22px 0 11px;font-size:13px;font-weight:650}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;margin:7px 0;border:1px solid var(--border);border-radius:9px;background:#152338}
+.list-row small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;background:#24436a;color:#8fc0ff}
+.action-button{padding:9px 14px;border:0;border-radius:8px;background:#2367c6;color:white;font-size:11px}
+.secondary-button{padding:9px 14px;border:1px solid #3b506c;border-radius:8px;background:#1b2b42;color:#d9e7fa;font-size:11px}
+.empty-state{padding:25px 12px;text-align:center;border:1px dashed #344965;border-radius:12px;color:var(--muted);font-size:12px}
+.chart-placeholder{height:130px;display:flex;align-items:flex-end;gap:7px;padding:12px 10px 0;margin-top:15px;border-bottom:1px solid #344965}
+.chart-placeholder span{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#438fff,#1c579b);opacity:.8}
+.mail-item{padding:15px;margin-bottom:9px;border:1px solid var(--border);border-radius:10px;background:#152338}
+.mail-item strong{font-size:12px}
+.mail-item p{color:#b2c2d8;font-size:11px;line-height:1.5}
+.mail-item small{color:#7189a8;font-size:10px}
 
-.titlebar {
-  height:48px;
-  flex-shrink:0;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 12px 0 17px;
-  background:#17263b;
-  border-bottom:1px solid var(--border);
-  color:#eaf2ff;
-  font-size:13px;
-  font-weight:600;
-  cursor:move;
-}
+/* GIGARANDO – DELIVERY APP */
+.food-app{background:#fff;color:#252525;min-height:100%;font-family:Arial,sans-serif}
+.food-header{background:#f36b32;color:white;padding:19px 24px}
+.food-brand{font-size:25px;font-weight:900;letter-spacing:-1px}
+.food-brand span{color:#fff3d8}
+.food-header p{margin:5px 0 13px;font-size:11px;color:#fff0e8}
+.food-search{width:100%;padding:13px 15px;border:0;border-radius:8px;background:white;color:#333;font-size:12px}
+.food-nav{display:flex;gap:20px;overflow:auto;padding:13px 22px;border-bottom:1px solid #eee;color:#555;font-size:12px;white-space:nowrap}
+.food-nav b{color:#ed642d}
+.food-body{padding:20px 22px}
+.food-hero{height:150px;border-radius:13px;overflow:hidden;position:relative;background:linear-gradient(90deg,#351b12b8,#351b1230),url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000') center/cover;display:flex;flex-direction:column;justify-content:center;padding:22px;color:white}
+.food-hero h2{font-size:25px;margin:0 0 8px}
+.food-hero p{font-size:12px;margin:0}
+.food-section-title{font-size:19px;font-weight:800;margin:23px 0 13px}
+.food-categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.food-category{border:1px solid #eee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.food-category img{width:100%;height:65px;object-fit:cover;border-radius:7px}
+.food-category b{display:block;font-size:11px;margin-top:7px}
+.food-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.food-product{border:1px solid #eee;border-radius:11px;overflow:hidden;background:white}
+.food-product img{width:100%;height:110px;object-fit:cover;display:block}
+.food-product-info{padding:11px}
+.food-product-info b{font-size:12px}
+.food-product-info p{margin:5px 0;color:#777;font-size:10px}
+.food-price{display:flex;justify-content:space-between;align-items:center;color:#e65d2a;font-weight:bold;font-size:12px}
+.food-add{border:0;border-radius:7px;background:#f36b32;color:white;padding:6px 10px}
+.food-note{margin-top:16px;padding:12px;background:#fff4ed;border-radius:8px;color:#9d4c2b;font-size:11px}
 
-.titlebar-title {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
+/* TRADEX */
+.tradex-app{background:#0b111c;color:#e9f0fa;min-height:100%;font-family:Arial,sans-serif}
+.trade-top{padding:20px 23px;background:#111b2b;border-bottom:1px solid #243246}
+.trade-brand{font-size:23px;font-weight:900;letter-spacing:1px}
+.trade-brand span{color:#43b4ff}
+.trade-top p{color:#8599b3;font-size:11px;margin:5px 0 0}
+.trade-nav{display:flex;gap:22px;padding:13px 23px;border-bottom:1px solid #243246;color:#9aabc1;font-size:11px}
+.trade-nav b{color:#48a9ff}
+.trade-body{padding:20px 23px}
+.trade-indices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.trade-index{padding:14px;background:#131f30;border:1px solid #25354b;border-radius:9px}
+.trade-index small{color:#91a5bd;font-size:10px}
+.trade-index strong{display:block;font-size:18px;margin:8px 0}
+.trade-index span{font-size:10px;color:#39d99a}
+.trade-table{width:100%;border-collapse:collapse;font-size:11px}
+.trade-table th{text-align:left;color:#7f93ad;font-weight:500;padding:12px 8px;border-bottom:1px solid #29394e}
+.trade-table td{padding:12px 8px;border-bottom:1px solid #1e2b3d}
+.trade-company{display:flex;align-items:center;gap:9px}
+.trade-logo{width:28px;height:28px;display:grid;place-items:center;background:#263a54;border-radius:8px;font-weight:bold}
+.trade-search{width:100%;padding:11px 13px;margin:15px 0;background:#17263a;border:1px solid #30445e;border-radius:8px;color:white}
+.trade-chart{height:125px;display:flex;align-items:flex-end;gap:5px;padding:12px 8px 0;border-bottom:1px solid #34445a}
+.trade-chart span{flex:1;background:linear-gradient(#29d99a,#147d65);border-radius:3px 3px 0 0}
 
-.titlebar-title span:first-child { font-size:17px; }
+/* WALLET */
+.wallet-app{background:#f4f7fb;color:#202b3b;min-height:100%;font-family:Arial,sans-serif}
+.wallet-header{background:#fff;padding:19px 24px;border-bottom:1px solid #e7ebf1}
+.wallet-brand{font-size:22px;font-weight:800;color:#1b5ec9}
+.wallet-header p{color:#8995a5;font-size:11px;margin:5px 0 0}
+.wallet-body{padding:22px}
+.wallet-balance{padding:22px;border-radius:15px;background:linear-gradient(115deg,#1456bd,#287fe8);color:white;box-shadow:0 9px 22px #1c63bd30}
+.wallet-balance small{font-size:11px;color:#d7e8ff}
+.wallet-balance strong{display:block;font-size:31px;margin:10px 0}
+.wallet-balance span{font-size:10px;color:#d7e8ff}
+.wallet-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.wallet-tile{padding:16px;background:white;border:1px solid #e5eaf1;border-radius:11px}
+.wallet-tile small{color:#8995a5;font-size:10px}
+.wallet-tile strong{display:block;margin-top:8px;font-size:19px}
+.wallet-section{font-size:14px;font-weight:bold;margin:24px 0 10px}
+.wallet-transaction{display:flex;justify-content:space-between;align-items:center;padding:13px;background:white;border-bottom:1px solid #edf0f4;font-size:11px}
+.wallet-transaction small{display:block;color:#929eac;margin-top:4px}
 
-.window-controls { display:flex; gap:5px; }
+/* DAILYWIRE */
+.news-app{background:#f5f5f2;color:#1c2430;min-height:100%;font-family:Georgia,serif}
+.news-header{padding:17px 24px;background:#101b2c;color:white}
+.news-brand{font-family:Georgia,serif;font-size:29px;font-weight:bold;letter-spacing:-1px}
+.news-brand span{color:#f2b94b}
+.news-header small{display:block;color:#a8b7c8;margin-top:4px;font-family:Arial;font-size:9px;letter-spacing:2px}
+.news-nav{display:flex;gap:20px;padding:12px 24px;background:#fff;border-bottom:1px solid #ddd;font:11px Arial;color:#586171}
+.news-nav b{color:#d34d36}
+.news-body{padding:21px 23px}
+.news-lead{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}
+.news-lead-image{min-height:180px;border-radius:8px;background:linear-gradient(0deg,#101b2c99,transparent),url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1000') center/cover;display:flex;align-items:flex-end;padding:16px;color:white}
+.news-lead-image h2{font-size:22px;margin:0}
+.news-side{padding:16px;background:#fff;border:1px solid #e5e5e0;border-radius:8px}
+.news-side h3{font-size:16px;margin:8px 0}
+.news-side p{font:11px/1.5 Arial;color:#68717c}
+.news-tag{font:9px Arial;font-weight:bold;color:#d34d36;letter-spacing:1px}
+.news-story{display:grid;grid-template-columns:85px 1fr;gap:13px;padding:13px 0;border-bottom:1px solid #ddd}
+.news-story img{width:85px;height:65px;object-fit:cover;border-radius:5px}
+.news-story b{font-size:13px}
+.news-story p{font:10px Arial;color:#707983;margin:5px 0}
 
-.win-control {
-  width:29px;
-  height:27px;
-  border:0;
-  border-radius:6px;
-  color:#cbd9ed;
-  background:transparent;
-  font-size:13px;
-}
+/* WORKHUB */
+.work-app{background:#f4f6fa;color:#263247;min-height:100%;font-family:Arial,sans-serif}
+.work-header{background:#fff;padding:19px 24px;border-bottom:1px solid #e4e9f0}
+.work-brand{font-size:23px;font-weight:800;color:#2359a8}
+.work-brand span{color:#37a6a0}
+.work-header p{font-size:11px;color:#8794a5;margin:5px 0}
+.work-body{padding:22px}
+.work-banner{padding:21px;border-radius:12px;background:linear-gradient(110deg,#163d6d,#267e91);color:white}
+.work-banner h2{margin:0 0 8px;font-size:21px}
+.work-banner p{margin:0;font-size:11px;color:#d5e9f1}
+.work-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.work-stat{background:white;border:1px solid #e5eaf0;border-radius:9px;padding:13px}
+.work-stat small{color:#8a97a8;font-size:10px}
+.work-stat strong{display:block;margin-top:8px;font-size:19px}
+.job-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;margin:9px 0;background:white;border:1px solid #e4e9f0;border-radius:10px}
+.job-card b{font-size:12px}
+.job-card small{display:block;color:#8995a5;margin-top:5px;font-size:10px}
+.job-pay{font-weight:bold;color:#178c69;font-size:13px}
 
-.win-control:hover { background:#ffffff18; }
-.win-control.close:hover { background:#d83c50;color:white; }
+/* MAILBOX */
+.mail-app{background:#f3f6fa;color:#263447;min-height:100%;font-family:Arial,sans-serif}
+.mail-header{padding:16px 21px;background:#fff;border-bottom:1px solid #e1e6ed;display:flex;justify-content:space-between;align-items:center}
+.mail-brand{font-size:21px;font-weight:800;color:#2870c8}
+.mail-layout{display:grid;grid-template-columns:145px 1fr;min-height:420px}
+.mail-sidebar{background:#eaf0f7;padding:15px 10px}
+.mail-folder{padding:10px;border-radius:7px;font-size:11px;color:#526174;margin:4px 0}
+.mail-folder.active{background:#d6e7fa;color:#145cb4;font-weight:bold}
+.mail-list{padding:17px}
+.mail-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;font-size:12px;font-weight:bold}
+.mail-message{padding:13px;background:white;border:1px solid #e6ebf0;border-radius:8px;margin-bottom:8px}
+.mail-message b{font-size:11px}
+.mail-message p{font-size:11px;color:#697789;margin:6px 0}
+.mail-message small{font-size:9px;color:#94a0ae}
 
-.window-menu {
-  height:34px;
-  display:flex;
-  align-items:center;
-  gap:21px;
-  padding:0 18px;
-  color:#91a5c1;
-  background:#111d30;
-  border-bottom:1px solid var(--border);
-  font-size:11px;
-  flex-shrink:0;
-}
-
-.window-content {
-  flex:1;
-  overflow:auto;
-  padding:22px;
-  background:#0d1728;
-  color:var(--text);
-  user-select:text;
-}
-
-.window-content h2 {
-  margin:0 0 5px;
-  font-size:21px;
-  font-weight:650;
-}
-
-.app-subtitle {
-  margin:0 0 22px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.window-status {
-  height:27px;
-  display:flex;
-  align-items:center;
-  padding:0 13px;
-  color:#7288a7;
-  background:#111d30;
-  border-top:1px solid var(--border);
-  flex-shrink:0;
-  font-size:10px;
-}
-
-/* APP UI COMPONENTS */
-
-.app-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-}
-
-.app-grid.three {
-  grid-template-columns:repeat(3,minmax(0,1fr));
-}
-
-.card {
-  padding:17px;
-  background:linear-gradient(145deg,#17263b,#121e30);
-  border:1px solid var(--border);
-  border-radius:12px;
-}
-
-.card-label {
-  color:#8da3c1;
-  font-size:10px;
-  letter-spacing:1px;
-  text-transform:uppercase;
-}
-
-.card-value {
-  margin-top:9px;
-  font-size:25px;
-  font-weight:700;
-  letter-spacing:-.5px;
-}
-
-.card-note {
-  margin-top:7px;
-  color:var(--muted);
-  font-size:11px;
-}
-
-.positive { color:var(--green); }
-.negative { color:var(--red); }
-.warning { color:var(--yellow); }
-
-.section-title {
-  margin:22px 0 11px;
-  font-size:13px;
-  font-weight:650;
-}
-
-.list-row {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:13px 14px;
-  margin:7px 0;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:#152338;
-}
-
-.list-row small {
-  display:block;
-  margin-top:4px;
-  color:var(--muted);
-  font-size:10px;
-}
-
-.pill {
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:10px;
-  background:#24436a;
-  color:#8fc0ff;
-}
-
-.action-button {
-  padding:9px 14px;
-  border:1px solid #4388e9;
-  border-radius:8px;
-  background:#2367c6;
-  color:white;
-  font-size:11px;
-}
-
-.action-button:hover { filter:brightness(1.15); }
-
-.secondary-button {
-  padding:9px 14px;
-  border:1px solid #3b506c;
-  border-radius:8px;
-  background:#1b2b42;
-  color:#d9e7fa;
-  font-size:11px;
-}
-
-.big-banner {
-  padding:22px;
-  margin-bottom:16px;
-  border:1px solid #2862a2;
-  border-radius:13px;
-  background:linear-gradient(110deg,#163d6d,#172e4d);
-}
-
-.big-banner h3 { margin:0 0 7px; font-size:16px; }
-.big-banner p { margin:0; color:#b5c9e5; font-size:11px; }
-
-.empty-state {
-  padding:30px 12px;
-  text-align:center;
-  border:1px dashed #344965;
-  border-radius:12px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.empty-state .big { font-size:32px; margin-bottom:10px; }
-
-.chart-placeholder {
-  height:130px;
-  display:flex;
-  align-items:flex-end;
-  gap:7px;
-  padding:12px 10px 0;
-  margin-top:15px;
-  border-bottom:1px solid #344965;
-  background:linear-gradient(180deg,#1e5b9c15,transparent);
-}
-
-.chart-placeholder span {
-  flex:1;
-  border-radius:4px 4px 0 0;
-  background:linear-gradient(#438fff,#1c579b);
-  opacity:.8;
-}
-
-.mail-item {
-  padding:15px;
-  margin-bottom:9px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:#152338;
-}
-
-.mail-item strong { font-size:12px; }
-.mail-item p { color:#b2c2d8; font-size:11px; line-height:1.5; }
-.mail-item small { color:#7189a8; font-size:10px; }
-
-#notification {
-  position:fixed;
-  right:20px;
-  bottom:80px;
-  z-index:9800;
-  max-width:300px;
-  padding:15px 18px;
-  border:1px solid #ffffff25;
-  border-radius:12px;
-  background:rgba(22,39,62,.96);
-  box-shadow:0 12px 40px #0008;
-  color:#edf5ff;
-  font-size:12px;
-  display:none;
-  backdrop-filter:blur(20px);
-}
+/* SLEEP */
+.sleep-app{min-height:100%;padding:24px;background:linear-gradient(145deg,#101b35,#18284b);color:white}
+.sleep-hero{text-align:center;padding:28px 10px}
+.sleep-moon{font-size:55px}
+.sleep-hero h2{font-size:25px;margin:10px 0}
+.sleep-hero p{font-size:11px;color:#a9bad7}
+.sleep-panel{padding:18px;background:#ffffff0c;border:1px solid #ffffff20;border-radius:12px;margin-top:15px}
+#notification{position:fixed;right:20px;bottom:80px;z-index:9800;max-width:300px;padding:15px 18px;border:1px solid #ffffff25;border-radius:12px;background:#16273ef5;box-shadow:0 12px 40px #0008;color:#edf5ff;font-size:12px;display:none}
 
 /* RESPONSIVE */
-
-@media(max-width:700px) {
-  #topbar { left:10px;right:10px;top:10px; }
-  #survivalPanel { width:205px;padding:11px; }
-  #desktopInfo { padding:10px; }
-  #icons {
-    top:195px;
-    left:5px;
-    grid-template-columns:repeat(2,75px);
-    grid-auto-rows:85px;
-  }
-  .desktop-icon .emoji { font-size:25px; }
-  #taskbarCenter { max-width:75%;gap:2px; }
-  .task-app { max-width:65px;padding:0 5px; }
-  #clock { right:3px;min-width:65px;font-size:9px; }
-  .game-window {
-    left:5px !important;
-    top:5px !important;
-    width:calc(100vw - 10px) !important;
-    height:calc(100% - 10px) !important;
-  }
-  .app-grid.three { grid-template-columns:1fr; }
-  .window-content { padding:14px; }
-  #menuItems { grid-template-columns:repeat(3,1fr); }
+@media(max-width:700px){
+ #topbar{left:10px;right:10px;top:10px}
+ #survivalPanel{width:205px;padding:11px}
+ #desktopInfo{padding:10px}
+ #icons{top:195px;left:5px;grid-template-columns:repeat(2,75px);grid-auto-rows:85px}
+ #taskbarCenter{max-width:75%;gap:2px}
+ .task-app{max-width:65px;padding:0 5px}
+ #clock{right:3px;min-width:65px;font-size:9px}
+ .game-window{left:5px!important;top:5px!important;width:calc(100vw - 10px)!important;height:calc(100% - 10px)!important}
+ .app-grid.three,.trade-indices{grid-template-columns:1fr}
+ .food-categories{grid-template-columns:repeat(2,1fr)}
+ .news-lead{grid-template-columns:1fr}
+ .window-content{padding:0}
+ #menuItems{grid-template-columns:repeat(3,1fr)}
 }
-
-@media(max-width:430px) {
-  #desktopInfo { display:none; }
-  #survivalPanel { width:190px; }
-  .app-grid { grid-template-columns:1fr; }
+@media(max-width:430px){
+ #desktopInfo{display:none}
+ #survivalPanel{width:190px}
+ .app-grid,.food-products{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<!-- START SCREEN -->
-
 <div id="startScreen">
-  <div class="start-card">
-    <div class="logo">DEBTLINE</div>
-    <div class="subtitle">FINANCIAL SURVIVAL SIMULATOR</div>
-
-    <p>Wähle deinen Schwierigkeitsgrad.</p>
-
-    <button class="difficulty selected" data-level="easy">
-      🟢 LEICHT
-    </button>
-    <button class="difficulty" data-level="normal">
-      🔵 NORMAL
-    </button>
-    <button class="difficulty" data-level="hard">
-      🟠 HARD
-    </button>
-    <button class="difficulty" data-level="nightmare">
-      🔴 NIGHTMARE
-    </button>
-
-    <button id="startGame">SYSTEM STARTEN →</button>
-
-    <p style="font-size:10px;color:#7895bb;margin-top:22px">
-      DEBTOS · VERSION 0.2
-    </p>
-  </div>
+ <div class="start-card">
+  <div class="logo">DEBTLINE</div>
+  <div class="subtitle">FINANCIAL SURVIVAL SIMULATOR</div>
+  <p>Wähle deinen Schwierigkeitsgrad.</p>
+  <button class="difficulty selected" data-level="easy">🟢 LEICHT</button>
+  <button class="difficulty" data-level="normal">🔵 NORMAL</button>
+  <button class="difficulty" data-level="hard">🟠 HARD</button>
+  <button class="difficulty" data-level="nightmare">🔴 NIGHTMARE</button>
+  <button id="startGame">SYSTEM STARTEN →</button>
+  <p style="font-size:10px;color:#7895bb;margin-top:22px">DEBTOS · VERSION 0.3</p>
+ </div>
 </div>
-
-<!-- DESKTOP -->
 
 <div id="desktop" class="hidden">
-
-  <div id="topbar">
-
-    <div id="survivalPanel">
-      <div class="panel-heading">
-        <strong>SURVIVAL STATUS</strong>
-        <span>LIVE</span>
-      </div>
-
-      <div class="stat-row">
-        <div class="stat-info">
-          <div class="stat-name">
-            <span class="stat-symbol">🍔</span>
-            Hunger
-          </div>
-          <span class="stat-value" id="hungerValue">100%</span>
-        </div>
-        <div class="stat-track">
-          <div class="stat-fill" id="hungerBar"
-               style="width:100%;background:#f5bd55"></div>
-        </div>
-      </div>
-
-      <div class="stat-row">
-        <div class="stat-info">
-          <div class="stat-name">
-            <span class="stat-symbol">💧</span>
-            Durst
-          </div>
-          <span class="stat-value" id="thirstValue">100%</span>
-        </div>
-        <div class="stat-track">
-          <div class="stat-fill" id="thirstBar"
-               style="width:100%;background:#42baff"></div>
-        </div>
-      </div>
-
-      <div class="stat-row">
-        <div class="stat-info">
-          <div class="stat-name">
-            <span class="stat-symbol">⚡</span>
-            Energie
-          </div>
-          <span class="stat-value" id="energyValue">100%</span>
-        </div>
-        <div class="stat-track">
-          <div class="stat-fill" id="energyBar"
-               style="width:100%;background:#43d99b"></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="desktopInfo">
-      <div class="info-title">DEBTLINE FINANCIAL SYSTEM</div>
-      <strong id="desktopMoney">0,00 €</strong>
-      <small id="desktopDay">TAG 1 · 08:00 UHR</small>
-    </div>
-
+ <div id="topbar">
+  <div id="survivalPanel">
+   <div class="panel-heading"><strong>SURVIVAL STATUS</strong><span>LIVE</span></div>
+   <div class="stat-row"><div class="stat-info"><div class="stat-name"><span class="stat-symbol">🍔</span>Hunger</div><span class="stat-value" id="hungerValue">100%</span></div><div class="stat-track"><div class="stat-fill" id="hungerBar" style="width:100%;background:#f5bd55"></div></div></div>
+   <div class="stat-row"><div class="stat-info"><div class="stat-name"><span class="stat-symbol">💧</span>Durst</div><span class="stat-value" id="thirstValue">100%</span></div><div class="stat-track"><div class="stat-fill" id="thirstBar" style="width:100%;background:#42baff"></div></div></div>
+   <div class="stat-row"><div class="stat-info"><div class="stat-name"><span class="stat-symbol">⚡</span>Energie</div><span class="stat-value" id="energyValue">100%</span></div><div class="stat-track"><div class="stat-fill" id="energyBar" style="width:100%;background:#43d99b"></div></div></div>
   </div>
+  <div id="desktopInfo"><div class="info-title">DEBTLINE FINANCIAL SYSTEM</div><strong id="desktopMoney">0,00 €</strong><small id="desktopDay">TAG 1 · 08:00 UHR</small></div>
+ </div>
 
-  <div id="icons">
-
-    <div class="desktop-icon" data-app="wallet">
-      <span class="emoji">💳</span>
-      <span>Wallet</span>
-    </div>
-
-    <div class="desktop-icon" data-app="tradex">
-      <span class="emoji">📈</span>
-      <span>TradeX</span>
-    </div>
-
-    <div class="desktop-icon" data-app="news">
-      <span class="emoji">📰</span>
-      <span>DailyWire</span>
-    </div>
-
-    <div class="desktop-icon" data-app="food">
-      <span class="emoji">🛒</span>
-      <span>GigaRando</span>
-    </div>
-
-    <div class="desktop-icon" data-app="work">
-      <span class="emoji">💼</span>
-      <span>WorkHub</span>
-    </div>
-
-    <div class="desktop-icon" data-app="sleep">
-      <span class="emoji">🌙</span>
-      <span>Sleep</span>
-    </div>
-
-    <div class="desktop-icon" data-app="mail">
-      <span class="emoji">✉️</span>
-      <span>Mailbox</span>
-    </div>
-
-  </div>
-
-  <div id="desktopWatermark">
-    DEBTLINE FINANCIAL OS
-  </div>
+ <div id="icons">
+  <div class="desktop-icon" data-app="wallet"><span class="emoji">💳</span><span>Wallet</span></div>
+  <div class="desktop-icon" data-app="tradex"><span class="emoji">📈</span><span>TradeX</span></div>
+  <div class="desktop-icon" data-app="news"><span class="emoji">📰</span><span>DailyWire</span></div>
+  <div class="desktop-icon" data-app="food"><span class="emoji">🛒</span><span>GigaRando</span></div>
+  <div class="desktop-icon" data-app="work"><span class="emoji">💼</span><span>WorkHub</span></div>
+  <div class="desktop-icon" data-app="sleep"><span class="emoji">🌙</span><span>Sleep</span></div>
+  <div class="desktop-icon" data-app="mail"><span class="emoji">✉️</span><span>Mailbox</span></div>
+ </div>
+ <div id="desktopWatermark">DEBTLINE FINANCIAL OS</div>
 </div>
-
-<!-- TASKBAR -->
 
 <div id="taskbar" class="hidden">
-  <div id="taskbarCenter">
-    <button id="startButton" title="Startmenü">⊞</button>
-    <div id="taskApps"></div>
-  </div>
-
-  <div id="clock">
-    <span id="clockTime">08:00</span>
-    <span id="clockDate">Tag 1</span>
-  </div>
+ <div id="taskbarCenter"><button id="startButton" title="Startmenü">⊞</button><div id="taskApps"></div></div>
+ <div id="clock"><span id="clockTime">08:00</span><span id="clockDate">Tag 1</span></div>
 </div>
 
-<!-- START MENU -->
-
 <div id="startMenu" class="hidden">
-  <div class="menu-top">
-    <strong>DEBTLINE</strong>
-    <small>Dein Arbeitsplatz</small>
-  </div>
-
-  <div id="menuItems"></div>
-
-  <div class="menu-footer">
-    <span style="font-size:11px;color:#a6bad5">DEBTOS USER</span>
-    <button onclick="location.reload()">⏻ Abmelden</button>
-  </div>
+ <div class="menu-top"><strong>DEBTLINE</strong><small>Dein Arbeitsplatz</small></div>
+ <div id="menuItems"></div>
+ <div class="menu-footer"><span style="font-size:11px;color:#a6bad5">DEBTOS USER</span><button onclick="location.reload()">⏻ Abmelden</button></div>
 </div>
 
 <div id="notification"></div>
 
 <script>
-/* ==================================
-   DEBTLINE CORE
-================================== */
+const APPS={
+ wallet:{name:"Wallet",icon:"💳",description:"Finanzübersicht"},
+ tradex:{name:"TradeX",icon:"📈",description:"Aktienhandel"},
+ news:{name:"DailyWire",icon:"📰",description:"Wirtschaftsnachrichten"},
+ food:{name:"GigaRando",icon:"🛒",description:"Lebensmittel und Versorgung"},
+ work:{name:"WorkHub",icon:"💼",description:"Aufträge und Arbeit"},
+ sleep:{name:"Sleep",icon:"🌙",description:"Schlaf und Tagesabschluss"},
+ mail:{name:"Mailbox",icon:"✉️",description:"Nachrichten"}
+};
 
-const APPS = {
-  wallet: {
-    name:"Wallet",
-    icon:"💳",
-    description:"Finanzübersicht"
-  },
-  tradex: {
-    name:"TradeX",
-    icon:"📈",
-    description:"Aktienhandel"
-  },
-  news: {
-    name:"DailyWire",
-    icon:"📰",
-    description:"Wirtschaftsnachrichten"
-  },
-  food: {
-    name:"GigaRando",
-    icon:"🛒",
-    description:"Lebensmittel und Versorgung"
-  },
-  work: {
-    name:"WorkHub",
-    icon:"💼",
-    description:"Aufträge und Arbeit"
-  },
-  sleep: {
-    name:"Sleep",
-    icon:"🌙",
-    description:"Schlaf und Tagesabschluss"
-  },
-  mail: {
-    name:"Mailbox",
-    icon:"✉️",
-    description:"Nachrichten"
+const DIFFICULTIES={
+ easy:{name:"Leicht",money:2000,debt:1000},
+ normal:{name:"Normal",money:1000,debt:2500},
+ hard:{name:"Hard",money:500,debt:4000},
+ nightmare:{name:"Nightmare",money:200,debt:6000}
+};
+
+const GAME={
+ started:false,difficulty:"easy",money:0,debt:25000,debtPayment:1000,
+ day:1,minutes:480,speed:2,paused:false,hunger:100,thirst:100,
+ energy:100,windows:{},activeWindow:null,nextZ:10
+};
+
+let selectedDifficulty="easy";
+document.querySelectorAll(".difficulty").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".difficulty").forEach(b=>b.classList.remove("selected"));
+  button.classList.add("selected");
+  selectedDifficulty=button.dataset.level;
+ });
+});
+document.getElementById("startGame").onclick=startGame;
+
+function startGame(){
+ const d=DIFFICULTIES[selectedDifficulty];
+ GAME.started=true;GAME.difficulty=selectedDifficulty;
+ GAME.money=d.money;GAME.debtPayment=d.debt;
+ document.getElementById("startScreen").classList.add("hidden");
+ document.getElementById("desktop").classList.remove("hidden");
+ document.getElementById("taskbar").classList.remove("hidden");
+ createMenu();updateClock();updateDesktopInfo();updateSurvival();
+ notify("Willkommen bei DEBTLINE. Viel Erfolg!");
+ saveGame();openApp("wallet");
+}
+
+function updateClock(){
+ const h=Math.floor(GAME.minutes/60),m=GAME.minutes%60;
+ const time=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
+ document.getElementById("clockTime").textContent=time;
+ document.getElementById("clockDate").textContent="Tag "+GAME.day;
+ document.getElementById("desktopDay").textContent="TAG "+GAME.day+" · "+time+" UHR";
+}
+function advanceTime(minutes){
+ if(!GAME.started)return;
+ GAME.minutes+=minutes;
+ while(GAME.minutes>=1440){GAME.minutes-=1440;GAME.day++;notify("Ein neuer Tag beginnt! Tag "+GAME.day);}
+ updateClock();updateDesktopInfo();saveGame();
+}
+setInterval(()=>{
+ if(!GAME.started||GAME.paused||document.hidden)return;
+ advanceTime(GAME.speed);
+},1000);
+
+function updateDesktopInfo(){
+ document.getElementById("desktopMoney").textContent=formatMoney(GAME.money);
+}
+function updateSurvival(){
+ [["hunger",GAME.hunger],["thirst",GAME.thirst],["energy",GAME.energy]].forEach(([name,value])=>{
+  const safe=Math.max(0,Math.min(100,value));
+  document.getElementById(name+"Value").textContent=Math.round(safe)+"%";
+  document.getElementById(name+"Bar").style.width=safe+"%";
+ });
+}
+
+function openApp(id){
+ if(!APPS[id])return;
+ let existing=GAME.windows[id];
+ if(existing){existing.style.display="flex";focusWindow(id);return;}
+ const app=APPS[id],win=document.createElement("div");
+ win.className="game-window";win.dataset.app=id;
+ const offset=Object.keys(GAME.windows).length*24;
+ win.style.left=(140+offset)+"px";win.style.top=(55+offset)+"px";
+ win.style.zIndex=++GAME.nextZ;
+ win.innerHTML=`
+  <div class="titlebar"><div class="titlebar-title"><span>${app.icon}</span><span>${app.name}</span></div>
+  <div class="window-controls"><button class="win-control minimize">−</button><button class="win-control maximize">□</button><button class="win-control close">✕</button></div></div>
+  <div class="window-content">${getAppContent(id)}</div>
+  <div class="window-status">DEBTLINE SYSTEM · ${app.description}</div>`;
+ document.getElementById("desktop").appendChild(win);
+ GAME.windows[id]=win;
+ win.addEventListener("mousedown",()=>focusWindow(id));
+ win.querySelector(".close").onclick=()=>closeApp(id);
+ win.querySelector(".minimize").onclick=()=>minimizeApp(id);
+ win.querySelector(".maximize").onclick=()=>{
+  if(win.dataset.maximized==="true"){
+   win.style.left=win.dataset.oldLeft;win.style.top=win.dataset.oldTop;
+   win.style.width=win.dataset.oldWidth;win.style.height=win.dataset.oldHeight;
+   win.dataset.maximized="false";
+  }else{
+   win.dataset.oldLeft=win.style.left;win.dataset.oldTop=win.style.top;
+   win.dataset.oldWidth=win.style.width;win.dataset.oldHeight=win.style.height;
+   win.style.left="0";win.style.top="0";win.style.width="100%";win.style.height="100%";
+   win.dataset.maximized="true";
   }
-};
+ };
+ makeDraggable(win);createTaskButton(id);focusWindow(id);
+}
+function focusWindow(id){
+ const win=GAME.windows[id];if(!win)return;
+ win.style.zIndex=++GAME.nextZ;GAME.activeWindow=id;
+ document.querySelectorAll(".task-app").forEach(btn=>btn.classList.toggle("active",btn.dataset.app===id));
+}
+function closeApp(id){
+ const win=GAME.windows[id];if(!win)return;
+ win.remove();delete GAME.windows[id];
+ const button=document.querySelector(`.task-app[data-app="${id}"]`);
+ if(button)button.remove();
+ GAME.activeWindow=null;
+}
+function minimizeApp(id){
+ const win=GAME.windows[id];if(!win)return;
+ win.style.display="none";
+ const btn=document.querySelector(`.task-app[data-app="${id}"]`);
+ if(btn)btn.classList.remove("active");
+}
+function createTaskButton(id){
+ const btn=document.createElement("button");
+ btn.className="task-app";btn.dataset.app=id;btn.textContent=APPS[id].icon;
+ btn.title=APPS[id].name;
+ btn.onclick=()=>{
+  const win=GAME.windows[id];
+  if(win.style.display==="none"){win.style.display="flex";focusWindow(id);}
+  else if(GAME.activeWindow===id)minimizeApp(id);
+  else focusWindow(id);
+ };
+ document.getElementById("taskApps").appendChild(btn);
+}
+function makeDraggable(win){
+ const bar=win.querySelector(".titlebar");let dragging=false,startX,startY,originalX,originalY;
+ bar.addEventListener("pointerdown",e=>{
+  if(e.target.closest("button")||win.dataset.maximized==="true")return;
+  dragging=true;startX=e.clientX;startY=e.clientY;
+  originalX=win.offsetLeft;originalY=win.offsetTop;bar.setPointerCapture(e.pointerId);
+ });
+ bar.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  win.style.left=Math.max(0,Math.min(originalX+e.clientX-startX,window.innerWidth-80))+"px";
+  win.style.top=Math.max(0,Math.min(originalY+e.clientY-startY,window.innerHeight-80))+"px";
+ });
+ bar.addEventListener("pointerup",()=>dragging=false);
+ bar.addEventListener("pointercancel",()=>dragging=false);
+}
 
-const DIFFICULTIES = {
-  easy: {
-    name:"Leicht",
-    money:2000,
-    debt:1000
-  },
-  normal: {
-    name:"Normal",
-    money:1000,
-    debt:2500
-  },
-  hard: {
-    name:"Hard",
-    money:500,
-    debt:4000
-  },
-  nightmare: {
-    name:"Nightmare",
-    money:200,
-    debt:6000
-  }
-};
+/* APP CONTENT */
+function getAppContent(id){
+ switch(id){
+ case "wallet":return `
+ <div class="wallet-app">
+  <div class="wallet-header"><div class="wallet-brand">◈ DEBTLINE WALLET</div><p>Deine Finanzen. Jederzeit im Überblick.</p></div>
+  <div class="wallet-body">
+   <div class="wallet-balance"><small>VERFÜGBARES GUTHABEN</small><strong>${formatMoney(GAME.money)}</strong><span>DEBTLINE GIROKONTO · **** 2048</span></div>
+   <div class="wallet-summary">
+    <div class="wallet-tile"><small>GESAMTSCHULDEN</small><strong style="color:#e04c5e">${formatMoney(GAME.debt)}</strong></div>
+    <div class="wallet-tile"><small>NÄCHSTE RATE</small><strong style="color:#d58b23">${formatMoney(GAME.debtPayment)}</strong></div>
+   </div>
+   <div class="wallet-section">Letzte Aktivitäten</div>
+   <div class="wallet-transaction"><span>🏦 Konto eröffnet<small>DEBTLINE BANK · Heute</small></span><b style="color:#15966c">+${formatMoney(GAME.money)}</b></div>
+   <div class="wallet-transaction"><span>📄 Kreditverbindlichkeit<small>Offener Kreditbetrag</small></span><b style="color:#e04c5e">-${formatMoney(GAME.debt)}</b></div>
+   <div class="wallet-section">Finanzübersicht</div>
+   <div class="wallet-tile"><small>FINANZIELLE SITUATION</small><p style="font-size:11px;color:#718096;line-height:1.6">Deine Einnahmen, Ausgaben, Investitionen und Rückzahlungen werden hier künftig automatisch erfasst.</p></div>
+  </div>
+ </div>`;
 
-const GAME = {
-  started:false,
-  difficulty:"easy",
-  money:0,
-  debt:25000,
-  debtPayment:1000,
-  day:1,
-  minutes:480,
-  speed:2,
-  paused:false,
-  hunger:100,
-  thirst:100,
-  energy:100,
-  windows:{},
-  activeWindow:null,
-  nextZ:10
-};
+ case "tradex":return `
+ <div class="tradex-app">
+  <div class="trade-top"><div class="trade-brand">TRADE<span>X</span></div><p>GLOBAL MARKETS · YOUR PORTFOLIO · MARKET INTELLIGENCE</p></div>
+  <div class="trade-nav"><b>MARKTÜBERSICHT</b><span>AKTIEN</span><span>PORTFOLIO</span><span>WATCHLIST</span></div>
+  <div class="trade-body">
+   <div class="trade-indices">
+    <div class="trade-index"><small>DAX</small><strong>23.842,16</strong><span>▲ +0,84%</span></div>
+    <div class="trade-index"><small>NASDAQ</small><strong>19.652,40</strong><span>▲ +1,21%</span></div>
+    <div class="trade-index"><small>S&P 500</small><strong>6.128,32</strong><span style="color:#ff657b">▼ −0,32%</span></div>
+   </div>
+   <div style="font-size:13px;font-weight:bold;margin-top:23px">MARKET WATCH</div>
+   <input class="trade-search" placeholder="⌕  Unternehmen oder Ticker suchen..." oninput="filterTrade(this.value)">
+   <div style="overflow-x:auto"><table class="trade-table"><thead><tr><th>UNTERNEHMEN</th><th>PREIS</th><th>ÄNDERUNG</th></tr></thead><tbody id="tradeRows">
+    <tr><td><div class="trade-company"><span class="trade-logo">A</span>Apple</div></td><td>228,45 €</td><td class="positive">+1,42%</td></tr>
+    <tr><td><div class="trade-company"><span class="trade-logo">N</span>NVIDIA</div></td><td>137,82 €</td><td class="positive">+2,83%</td></tr>
+    <tr><td><div class="trade-company"><span class="trade-logo">M</span>Microsoft</div></td><td>421,30 €</td><td class="negative">−0,54%</td></tr>
+    <tr><td><div class="trade-company"><span class="trade-logo">T</span>Tesla</div></td><td>352,17 €</td><td class="positive">+0,91%</td></tr>
+    <tr><td><div class="trade-company"><span class="trade-logo">A</span>Amazon</div></td><td>214,09 €</td><td class="positive">+0,38%</td></tr>
+   </tbody></table></div>
+   <div style="font-size:13px;font-weight:bold;margin-top:23px">MARKET PERFORMANCE</div>
+   <div class="trade-chart">${[30,45,38,65,52,75,60,88,72,95,80,100,86,94].map(h=>`<span style="height:${h}%"></span>`).join("")}</div>
+   <p style="color:#8194aa;font-size:10px;margin-top:13px">Beispielkurse und Demo-Ansicht. Das eigentliche Handelssystem wird später integriert.</p>
+  </div>
+ </div>`;
 
-/* ==================================
-   START SCREEN
-================================== */
+ case "food":return `
+ <div class="food-app">
+  <div class="food-header"><div class="food-brand">🛵 giga<span>rando</span></div><p>Dein Essen. Deine Auswahl. Direkt zu dir.</p><input class="food-search" placeholder="🔍  Was möchtest du heute essen?"></div>
+  <div class="food-nav"><b>ENTDECKEN</b><span>🍔 Burger</span><span>🍕 Pizza</span><span>🍜 Asiatisch</span><span>🥗 Gesund</span><span>🥤 Getränke</span><span>🛒 Supermarkt</span></div>
+  <div class="food-body">
+   <div class="food-hero"><h2>Heute ist Genuss angesagt.</h2><p>Entdecke deine Favoriten bei GigaRando.</p></div>
+   <div class="food-section-title">Was darf es sein?</div>
+   <div class="food-categories">
+    <div class="food-category"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300" alt="Burger"><b>Burger</b></div>
+    <div class="food-category"><img src="https://images.unsplash.com/photo-157 pizza" alt="Pizza" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300'"><b>Pizza</b></div>
+    <div class="food-category"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300" alt="Salat"><b>Bowls</b></div>
+    <div class="food-category"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=300" alt="Getränk"><b>Getränke</b></div>
+   </div>
+   <div class="food-section-title">Beliebte Produkte</div>
+   <div class="food-products">
+    <div class="food-product"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger"><div class="food-product-info"><b>Classic Cheeseburger</b><p>Saftiger Burger mit Käse und Salat</p><div class="food-price">8,90 € <button class="food-add" onclick="notify('Der GigaRando-Warenkorb kommt in einer späteren Version.')">＋</button></div></div></div>
+    <div class="food-product"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza"><div class="food-product-info"><b>Pizza Margherita</b><p>Tomate, Mozzarella und Basilikum</p><div class="food-price">9,50 € <button class="food-add" onclick="notify('Der GigaRando-Warenkorb kommt in einer späteren Version.')">＋</button></div></div></div>
+    <div class="food-product"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" alt="Bowl"><div class="food-product-info"><b>Fresh Garden Bowl</b><p>Frisch, knackig und ausgewogen</p><div class="food-price">7,90 € <button class="food-add" onclick="notify('Der GigaRando-Warenkorb kommt in einer späteren Version.')">＋</button></div></div></div>
+    <div class="food-product"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500" alt="Getränk"><div class="food-product-info"><b>Erfrischendes Getränk</b><p>Perfekt für zwischendurch</p><div class="food-price">2,50 € <button class="food-add" onclick="notify('Der GigaRando-Warenkorb kommt in einer späteren Version.')">＋</button></div></div></div>
+   </div>
+   <div class="food-note">ℹ️ GigaRando ist aktuell eine Designvorschau. Bestellungen und Auswirkungen auf Hunger und Durst werden später aktiviert.</div>
+  </div>
+ </div>`;
 
-let selectedDifficulty = "easy";
+ case "news":return `
+ <div class="news-app">
+  <div class="news-header"><div class="news-brand">Daily<span>Wire</span></div><small>BUSINESS · MARKETS · ECONOMY</small></div>
+  <div class="news-nav"><b>TOP NEWS</b><span>WIRTSCHAFT</span><span>BÖRSE</span><span>TECHNOLOGIE</span><span>UNTERNEHMEN</span></div>
+  <div class="news-body">
+   <div class="news-lead"><div class="news-lead-image"><h2>Die Märkte im Fokus</h2></div><div class="news-side"><span class="news-tag">MARKTANALYSE</span><h3>Was bewegt die Finanzwelt?</h3><p>Verfolge die wichtigsten Entwicklungen an den internationalen Märkten und erfahre, welche Ereignisse die Wirtschaft beeinflussen könnten.</p><small style="color:#999">DAILYWIRE · MARKTBERICHT</small></div></div>
+   <div style="font-size:17px;font-weight:bold;margin:22px 0 10px">Weitere Schlagzeilen</div>
+   <div class="news-story"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=300" alt="Technologie"><div><span class="news-tag">TECHNOLOGIE</span><br><b>Technologieunternehmen im Wandel</b><p>Neue Entwicklungen könnten die Branche verändern.</p></div></div>
+   <div class="news-story"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300" alt="Finanzen"><div><span class="news-tag">FINANZEN</span><br><b>Die aktuelle Wirtschaftslage</b><p>Ein Überblick über Konjunktur und Finanzmärkte.</p></div></div>
+   <div class="news-story"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=300" alt="Unternehmen"><div><span class="news-tag">BUSINESS</span><br><b>Unternehmen vor wichtigen Entscheidungen</b><p>Quartalszahlen und neue Strategien im Überblick.</p></div></div>
+   <p style="font:10px Arial;color:#8b929b;margin-top:18px">Dies sind Beispielmeldungen. Das dynamische Nachrichtensystem folgt später.</p>
+  </div>
+ </div>`;
 
-document.querySelectorAll(".difficulty").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".difficulty")
-      .forEach(b => b.classList.remove("selected"));
+ case "work":return `
+ <div class="work-app">
+  <div class="work-header"><div class="work-brand">Work<span>Hub</span></div><p>Finde Aufträge. Nutze deine Fähigkeiten. Verdiene Geld.</p></div>
+  <div class="work-body">
+   <div class="work-banner"><h2>Dein nächster Auftrag wartet.</h2><p>Entdecke Möglichkeiten und arbeite dich finanziell nach vorne.</p></div>
+   <div class="work-stats"><div class="work-stat"><small>OFFENE AUFTRÄGE</small><strong>12</strong></div><div class="work-stat"><small>BISHER VERDIENT</small><strong>0 €</strong></div><div class="work-stat"><small>ARBEITSZEIT</small><strong>0 h</strong></div></div>
+   <div style="font-size:15px;font-weight:bold;margin:22px 0 12px">Empfohlene Aufträge</div>
+   <div class="job-card"><div><b>🖥️ Dateneingabe</b><small>Einsteiger · 2 Stunden · Büroarbeit</small></div><div class="job-pay">25 €</div></div>
+   <div class="job-card"><div><b>📝 Korrekturlesen</b><small>Textarbeit · 3 Stunden</small></div><div class="job-pay">45 €</div></div>
+   <div class="job-card"><div><b>🔎 Rechercheauftrag</b><small>Recherche · 4 Stunden</small></div><div class="job-pay">70 €</div></div>
+   <div class="job-card"><div><b>📊 Excel-Analyse</b><small>Fortgeschritten · 5 Stunden</small></div><div class="job-pay">100 €</div></div>
+   <div class="job-card"><div><b>📁 Größerer Projektauftrag</b><small>Projektarbeit · 8 Stunden</small></div><div class="job-pay">180 €</div></div>
+   <div class="food-note" style="background:#eaf2fc;color:#45658d">Die Jobangebote sind aktuell eine Vorschau. Bewerben, Arbeiten und Auszahlungen werden später aktiviert.</div>
+  </div>
+ </div>`;
 
-    button.classList.add("selected");
-    selectedDifficulty = button.dataset.level;
-  });
+ case "mail":return `
+ <div class="mail-app">
+  <div class="mail-header"><div class="mail-brand">✉ Mailbox</div><span style="font-size:10px;color:#8795a7">DEBTLINE USER</span></div>
+  <div class="mail-layout">
+   <div class="mail-sidebar"><div class="mail-folder active">📥 Posteingang</div><div class="mail-folder">⭐ Markiert</div><div class="mail-folder">📤 Gesendet</div><div class="mail-folder">🗑 Papierkorb</div></div>
+   <div class="mail-list">
+    <div class="mail-toolbar"><span>Posteingang</span><span style="color:#8795a7">2 Nachrichten</span></div>
+    <div class="mail-message"><b>DEBTLINE SYSTEM</b><small style="float:right">Heute</small><p><b>Willkommen bei DEBTLINE</b></p><p>Willkommen in deinem neuen digitalen Arbeitsplatz. Hier erhältst du künftig Nachrichten von Banken, Auftraggebern, Unternehmen und anderen Kontakten.</p></div>
+    <div class="mail-message"><b>FINANCIAL SERVICES</b><small style="float:right">Heute</small><p><b>Wichtige Erinnerung: Deine Schulden</b></p><p>Denke daran, deine wöchentlichen Raten rechtzeitig zu bezahlen. Eine versäumte Zahlung kann schwerwiegende Folgen haben.</p></div>
+    <div class="mail-message"><b>WORKHUB</b><small style="float:right">System</small><p><b>Neue Möglichkeiten warten</b></p><p>In Zukunft erhältst du hier neue Auftragsangebote und Nachrichten von Auftraggebern.</p></div>
+   </div>
+  </div>
+ </div>`;
+
+ case "sleep":return `
+ <div class="sleep-app">
+  <div class="sleep-hero"><div class="sleep-moon">🌙</div><h2>Sleep Manager</h2><p>Erholung ist wichtig. Plane deinen nächsten Tag.</p></div>
+  <div class="sleep-panel"><div class="card-label">AKTUELLE UHRZEIT</div><div class="card-value">${getTimeString()}</div><div class="card-note">Tag ${GAME.day}</div></div>
+  <div class="sleep-panel"><div class="card-label">ENERGIELEVEL</div><div class="card-value positive">${Math.round(GAME.energy)}%</div><div class="card-note">Dein aktueller Zustand</div></div>
+  <div class="sleep-panel"><h3>Deine Erholung</h3><p style="font-size:12px;color:#b9c9e2;line-height:1.6">Schlaf wird deine Energie wiederherstellen und den nächsten Spieltag einleiten. Das vollständige Schlafsystem wird in einer späteren Version aktiviert.</p><button class="action-button" onclick="notify('Das Schlafsystem wird noch entwickelt.')">Schlafen</button></div>
+ </div>`;
+ }
+ return "";
+}
+
+/* START MENU */
+function createMenu(){
+ const container=document.getElementById("menuItems");container.innerHTML="";
+ Object.keys(APPS).forEach(id=>{
+  const app=APPS[id],item=document.createElement("div");
+  item.className="menu-item";
+  item.innerHTML=`<span>${app.icon}</span><b>${app.name}</b>`;
+  item.onclick=()=>{openApp(id);document.getElementById("startMenu").classList.add("hidden");};
+  container.appendChild(item);
+ });
+}
+document.getElementById("startButton").onclick=()=>document.getElementById("startMenu").classList.toggle("hidden");
+document.querySelectorAll(".desktop-icon").forEach(icon=>{
+ icon.addEventListener("dblclick",()=>openApp(icon.dataset.app));
+ icon.addEventListener("click",()=>{
+  document.querySelectorAll(".desktop-icon").forEach(i=>i.style.background="");
+  icon.style.background="#ffffff17";
+ });
 });
 
-document.getElementById("startGame").onclick = startGame;
+/* TRADEX SEARCH */
+function filterTrade(query){
+ const rows=document.querySelectorAll("#tradeRows tr");
+ rows.forEach(row=>row.style.display=row.textContent.toLowerCase().includes(query.toLowerCase())?"":"none");
+}
 
-function startGame() {
-  const d = DIFFICULTIES[selectedDifficulty];
+/* NOTIFICATIONS */
+let notificationTimeout;
+function notify(message){
+ const box=document.getElementById("notification");
+ box.textContent="●  "+message;box.style.display="block";
+ clearTimeout(notificationTimeout);
+ notificationTimeout=setTimeout(()=>box.style.display="none",3500);
+}
 
-  GAME.started = true;
-  GAME.difficulty = selectedDifficulty;
-  GAME.money = d.money;
-  GAME.debtPayment = d.debt;
-
+/* SAVE */
+function saveGame(){
+ if(!GAME.started)return;
+ const data={difficulty:GAME.difficulty,money:GAME.money,debt:GAME.debt,debtPayment:GAME.debtPayment,day:GAME.day,minutes:GAME.minutes,hunger:GAME.hunger,thirst:GAME.thirst,energy:GAME.energy};
+ localStorage.setItem("debtline_save",JSON.stringify(data));
+}
+function loadGame(){
+ try{
+  const data=JSON.parse(localStorage.getItem("debtline_save"));
+  if(!data)return false;
+  Object.assign(GAME,data);GAME.started=true;
   document.getElementById("startScreen").classList.add("hidden");
   document.getElementById("desktop").classList.remove("hidden");
   document.getElementById("taskbar").classList.remove("hidden");
-
-  createMenu();
-  updateClock();
-  updateDesktopInfo();
-  updateSurvival();
-
-  notify("Willkommen bei DEBTLINE. Viel Erfolg!");
-
-  saveGame();
-  openApp("wallet");
+  createMenu();updateClock();updateDesktopInfo();updateSurvival();openApp("wallet");
+  notify("Spielstand geladen.");return true;
+ }catch(e){console.error("Spielstand konnte nicht geladen werden:",e);return false;}
 }
 
-/* ==================================
-   CLOCK
-================================== */
-
-function updateClock() {
-  const h = Math.floor(GAME.minutes / 60);
-  const m = GAME.minutes % 60;
-
-  const time =
-    String(h).padStart(2,"0") + ":" +
-    String(m).padStart(2,"0");
-
-  document.getElementById("clockTime").textContent = time;
-  document.getElementById("clockDate").textContent =
-    "Tag " + GAME.day;
-
-  document.getElementById("desktopDay").textContent =
-    "TAG " + GAME.day + " · " + time + " UHR";
+/* HELPERS */
+function formatMoney(value){
+ return new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(value);
 }
-
-function advanceTime(minutes) {
-  if (!GAME.started) return;
-
-  GAME.minutes += minutes;
-
-  while (GAME.minutes >= 1440) {
-    GAME.minutes -= 1440;
-    GAME.day++;
-
-    notify("Ein neuer Tag beginnt! Tag " + GAME.day);
-  }
-
-  updateClock();
-  updateDesktopInfo();
-  saveGame();
+function getTimeString(){
+ const h=Math.floor(GAME.minutes/60),m=GAME.minutes%60;
+ return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
 }
-
-setInterval(() => {
-  if (!GAME.started || GAME.paused) return;
-  if (document.hidden) return;
-
-  advanceTime(GAME.speed);
-},1000);
-
-/* ==================================
-   DESKTOP STATUS
-================================== */
-
-function updateDesktopInfo() {
-  document.getElementById("desktopMoney").textContent =
-    formatMoney(GAME.money);
-}
-
-function updateSurvival() {
-  const stats = [
-    ["hunger",GAME.hunger],
-    ["thirst",GAME.thirst],
-    ["energy",GAME.energy]
-  ];
-
-  stats.forEach(([name,value]) => {
-    const safe = Math.max(0,Math.min(100,value));
-
-    document.getElementById(name+"Value").textContent =
-      Math.round(safe) + "%";
-
-    document.getElementById(name+"Bar").style.width =
-      safe + "%";
-  });
-}
-
-/* ==================================
-   WINDOW SYSTEM
-================================== */
-
-function openApp(id) {
-  if (!APPS[id]) return;
-
-  let existing = GAME.windows[id];
-
-  if (existing) {
-    existing.style.display = "flex";
-    focusWindow(id);
-    return;
-  }
-
-  const app = APPS[id];
-  const win = document.createElement("div");
-
-  win.className = "game-window";
-  win.dataset.app = id;
-
-  const offset = Object.keys(GAME.windows).length * 24;
-
-  win.style.left = (140+offset)+"px";
-  win.style.top = (55+offset)+"px";
-  win.style.zIndex = ++GAME.nextZ;
-
-  win.innerHTML = `
-    <div class="titlebar">
-      <div class="titlebar-title">
-        <span>${app.icon}</span>
-        <span>${app.name}</span>
-      </div>
-
-      <div class="window-controls">
-        <button class="win-control minimize">−</button>
-        <button class="win-control maximize">□</button>
-        <button class="win-control close">✕</button>
-      </div>
-    </div>
-
-    <div class="window-menu">
-      <span>Datei</span>
-      <span>Bearbeiten</span>
-      <span>Ansicht</span>
-      <span>Hilfe</span>
-    </div>
-
-    <div class="window-content">
-      ${getAppContent(id)}
-    </div>
-
-    <div class="window-status">
-      DEBTLINE SYSTEM · ${app.description}
-    </div>
-  `;
-
-  document.getElementById("desktop").appendChild(win);
-  GAME.windows[id] = win;
-
-  win.addEventListener("mousedown",() => focusWindow(id));
-
-  win.querySelector(".close").onclick = () => closeApp(id);
-  win.querySelector(".minimize").onclick = () => minimizeApp(id);
-
-  win.querySelector(".maximize").onclick = () => {
-    if (win.dataset.maximized === "true") {
-      win.style.left = win.dataset.oldLeft;
-      win.style.top = win.dataset.oldTop;
-      win.style.width = win.dataset.oldWidth;
-      win.style.height = win.dataset.oldHeight;
-      win.dataset.maximized = "false";
-    } else {
-      win.dataset.oldLeft = win.style.left;
-      win.dataset.oldTop = win.style.top;
-      win.dataset.oldWidth = win.style.width;
-      win.dataset.oldHeight = win.style.height;
-
-      win.style.left = "0";
-      win.style.top = "0";
-      win.style.width = "100%";
-      win.style.height = "100%";
-      win.dataset.maximized = "true";
-    }
-  };
-
-  makeDraggable(win);
-  createTaskButton(id);
-  focusWindow(id);
-}
-
-function focusWindow(id) {
-  const win = GAME.windows[id];
-  if (!win) return;
-
-  win.style.zIndex = ++GAME.nextZ;
-  GAME.activeWindow = id;
-
-  document.querySelectorAll(".task-app").forEach(btn => {
-    btn.classList.toggle("active",btn.dataset.app === id);
-  });
-}
-
-function closeApp(id) {
-  const win = GAME.windows[id];
-  if (!win) return;
-
-  win.remove();
-  delete GAME.windows[id];
-
-  const button = document.querySelector(
-    `.task-app[data-app="${id}"]`
-  );
-
-  if (button) button.remove();
-
-  GAME.activeWindow = null;
-}
-
-function minimizeApp(id) {
-  const win = GAME.windows[id];
-  if (!win) return;
-
-  win.style.display = "none";
-
-  const btn = document.querySelector(
-    `.task-app[data-app="${id}"]`
-  );
-
-  if (btn) btn.classList.remove("active");
-}
-
-function createTaskButton(id) {
-  const btn = document.createElement("button");
-
-  btn.className = "task-app";
-  btn.dataset.app = id;
-  btn.textContent = APPS[id].icon;
-
-  btn.title = APPS[id].name;
-
-  btn.onclick = () => {
-    const win = GAME.windows[id];
-
-    if (win.style.display === "none") {
-      win.style.display = "flex";
-      focusWindow(id);
-    } else if (GAME.activeWindow === id) {
-      minimizeApp(id);
-    } else {
-      focusWindow(id);
-    }
-  };
-
-  document.getElementById("taskApps").appendChild(btn);
-}
-
-/* ==================================
-   DRAGGABLE WINDOWS
-================================== */
-
-function makeDraggable(win) {
-  const bar = win.querySelector(".titlebar");
-
-  let dragging = false;
-  let startX,startY,originalX,originalY;
-
-  bar.addEventListener("pointerdown",e => {
-    if (e.target.closest("button")) return;
-    if (win.dataset.maximized === "true") return;
-
-    dragging = true;
-
-    startX = e.clientX;
-    startY = e.clientY;
-    originalX = win.offsetLeft;
-    originalY = win.offsetTop;
-
-    bar.setPointerCapture(e.pointerId);
-  });
-
-  bar.addEventListener("pointermove",e => {
-    if (!dragging) return;
-
-    const x = originalX + e.clientX-startX;
-    const y = originalY + e.clientY-startY;
-
-    win.style.left = Math.max(
-      0,Math.min(x,window.innerWidth-80)
-    )+"px";
-
-    win.style.top = Math.max(
-      0,Math.min(y,window.innerHeight-80)
-    )+"px";
-  });
-
-  bar.addEventListener("pointerup",() => dragging=false);
-  bar.addEventListener("pointercancel",() => dragging=false);
-}
-
-/* ==================================
-   APP CONTENT
-================================== */
-
-function getAppContent(id) {
-  switch(id) {
-
-    case "wallet":
-      return `
-        <h2>Finanzübersicht</h2>
-        <p class="app-subtitle">
-          Willkommen zurück. Hier findest du deine finanzielle Situation.
-        </p>
-
-        <div class="app-grid">
-          <div class="card">
-            <div class="card-label">Verfügbares Guthaben</div>
-            <div class="card-value" id="walletBalance">
-              ${formatMoney(GAME.money)}
-            </div>
-            <div class="card-note positive">Dein aktueller Kontostand</div>
-          </div>
-
-          <div class="card">
-            <div class="card-label">Gesamtschulden</div>
-            <div class="card-value negative">
-              ${formatMoney(GAME.debt)}
-            </div>
-            <div class="card-note">Noch nicht zurückgezahlt</div>
-          </div>
-
-          <div class="card">
-            <div class="card-label">Nächste Rate</div>
-            <div class="card-value warning">
-              ${formatMoney(GAME.debtPayment)}
-            </div>
-            <div class="card-note">Wöchentlich fällig</div>
-          </div>
-
-          <div class="card">
-            <div class="card-label">Investitionen</div>
-            <div class="card-value">0,00 €</div>
-            <div class="card-note">Noch keine offenen Positionen</div>
-          </div>
-        </div>
-
-        <div class="section-title">Letzte Aktivitäten</div>
-
-        <div class="list-row">
-          <div>
-            <strong>DEBTLINE Konto eröffnet</strong>
-            <small>System · Heute</small>
-          </div>
-          <span class="positive">+ ${formatMoney(GAME.money)}</span>
-        </div>
-
-        <div class="list-row">
-          <div>
-            <strong>Ausstehende Schulden</strong>
-            <small>Kreditgeber · Offener Betrag</small>
-          </div>
-          <span class="negative">${formatMoney(GAME.debt)}</span>
-        </div>
-
-        <div class="section-title">Finanzielle Entwicklung</div>
-        <div class="empty-state">
-          <div class="big">📊</div>
-          Deine Finanzhistorie wird hier angezeigt,
-          sobald Transaktionen stattfinden.
-        </div>
-      `;
-
-    case "tradex":
-      return `
-        <h2>TradeX</h2>
-        <p class="app-subtitle">
-          Dein Zugang zu den internationalen Finanzmärkten.
-        </p>
-
-        <div class="big-banner">
-          <h3>MARKET OVERVIEW</h3>
-          <p>Die Börse ist geöffnet. Beobachte die Märkte und verwalte deine Investments.</p>
-        </div>
-
-        <div class="app-grid three">
-          <div class="card">
-            <div class="card-label">Marktstatus</div>
-            <div class="card-value positive" style="font-size:17px">● LIVE</div>
-            <div class="card-note">Simulation</div>
-          </div>
-          <div class="card">
-            <div class="card-label">Unternehmen</div>
-            <div class="card-value">100</div>
-            <div class="card-note">Geplant</div>
-          </div>
-          <div class="card">
-            <div class="card-label">Portfolio</div>
-            <div class="card-value">0,00 €</div>
-            <div class="card-note">Investiert: 0 €</div>
-          </div>
-        </div>
-
-        <div class="section-title">Marktübersicht</div>
-
-        <div class="list-row">
-          <div><strong>NASDAQ</strong><small>Technologie</small></div>
-          <span class="pill">Beobachten</span>
-        </div>
-        <div class="list-row">
-          <div><strong>DAX</strong><small>Deutsche Unternehmen</small></div>
-          <span class="pill">Beobachten</span>
-        </div>
-        <div class="list-row">
-          <div><strong>S&P 500</strong><small>US-Großunternehmen</small></div>
-          <span class="pill">Beobachten</span>
-        </div>
-
-        <div class="section-title">Kursentwicklung</div>
-        <div class="card">
-          <div class="card-label">MARKET PERFORMANCE</div>
-          <div class="chart-placeholder">
-            <span style="height:25%"></span>
-            <span style="height:45%"></span>
-            <span style="height:38%"></span>
-            <span style="height:65%"></span>
-            <span style="height:50%"></span>
-            <span style="height:76%"></span>
-            <span style="height:60%"></span>
-            <span style="height:88%"></span>
-            <span style="height:72%"></span>
-            <span style="height:95%"></span>
-          </div>
-          <p class="card-note">Beispielansicht – echte Kursdaten folgen in Phase 3.</p>
-        </div>
-
-        <div class="empty-state" style="margin-top:15px">
-          <div class="big">📈</div>
-          Der Aktienhandel, die 100 Unternehmen,
-          Charts, Kauf und Verkauf sowie Limitorders
-          werden in Phase 3 integriert.
-        </div>
-      `;
-
-    case "news":
-      return `
-        <h2>DailyWire</h2>
-        <p class="app-subtitle">
-          Nachrichten, Wirtschaft und Finanzmärkte.
-        </p>
-
-        <div class="big-banner">
-          <h3>THE DAILY BRIEFING</h3>
-          <p>Deine tägliche Übersicht über die Weltwirtschaft.</p>
-        </div>
-
-        <div class="section-title">Top Stories</div>
-
-        <div class="mail-item">
-          <span class="pill">WIRTSCHAFT</span>
-          <h3 style="font-size:14px">Die Märkte im Überblick</h3>
-          <p>Hier erscheinen künftig aktuelle Meldungen über Börsen,
-          Unternehmen und die Weltwirtschaft.</p>
-          <small>DailyWire · Marktbericht</small>
-        </div>
-
-        <div class="mail-item">
-          <span class="pill">UNTERNEHMEN</span>
-          <h3 style="font-size:14px">Unternehmensnachrichten</h3>
-          <p>Neue Entwicklungen, Quartalszahlen und wichtige
-          Unternehmensentscheidungen.</p>
-          <small>DailyWire · Business</small>
-        </div>
-
-        <div class="mail-item">
-          <span class="pill">MARKTANALYSE</span>
-          <h3 style="font-size:14px">Was bewegt die Börse?</h3>
-          <p>Analysen und Hinweise auf mögliche Veränderungen
-          an den Finanzmärkten.</p>
-          <small>DailyWire · Analyse</small>
-        </div>
-
-        <div class="empty-state">
-          <div class="big">📰</div>
-          Das dynamische Nachrichtensystem und
-          zufällige Wirtschaftsevents folgen in Phase 5.
-        </div>
-      `;
-
-    case "food":
-      return `
-        <h2>GigaRando</h2>
-        <p class="app-subtitle">
-          Lebensmittel und Getränke direkt zu dir.
-        </p>
-
-        <div class="big-banner">
-          <h3>GIGARANDO DELIVERY</h3>
-          <p>Bestelle Essen und Getränke, um deinen Alltag zu überstehen.</p>
-        </div>
-
-        <div class="app-grid three">
-          <div class="card">
-            <div style="font-size:27px">🍔</div>
-            <div class="card-label">Lebensmittel</div>
-            <div class="card-note">Essen für deinen Hunger</div>
-          </div>
-          <div class="card">
-            <div style="font-size:27px">🥤</div>
-            <div class="card-label">Getränke</div>
-            <div class="card-note">Gegen deinen Durst</div>
-          </div>
-          <div class="card">
-            <div style="font-size:27px">🍳</div>
-            <div class="card-label">Zubereitung</div>
-            <div class="card-note">Später selbst kochen</div>
-          </div>
-        </div>
-
-        <div class="section-title">Beliebte Kategorien</div>
-
-        <div class="list-row">
-          <div><strong>Fast Food</strong><small>Burger, Pizza und mehr</small></div>
-          <span class="pill">Kategorie</span>
-        </div>
-        <div class="list-row">
-          <div><strong>Supermarkt</strong><small>Lebensmittel für zu Hause</small></div>
-          <span class="pill">Kategorie</span>
-        </div>
-        <div class="list-row">
-          <div><strong>Getränke</strong><small>Wasser, Säfte und Softdrinks</small></div>
-          <span class="pill">Kategorie</span>
-        </div>
-
-        <div class="empty-state">
-          <div class="big">🛒</div>
-          Der Shop, Warenkorb, Lagerbestand und
-          die Auswirkungen auf deine Statuswerte
-          folgen in Phase 4.
-        </div>
-      `;
-
-    case "work":
-      return `
-        <h2>WorkHub</h2>
-        <p class="app-subtitle">
-          Finde Aufträge, arbeite und verdiene Geld.
-        </p>
-
-        <div class="big-banner">
-          <h3>YOUR NEXT OPPORTUNITY</h3>
-          <p>Deine Zeit ist Geld. Finde einen Auftrag, der sich lohnt.</p>
-        </div>
-
-        <div class="app-grid three">
-          <div class="card">
-            <div class="card-label">Offene Aufträge</div>
-            <div class="card-value">—</div>
-            <div class="card-note">Jobbörse</div>
-          </div>
-          <div class="card">
-            <div class="card-label">Verdient</div>
-            <div class="card-value">0 €</div>
-            <div class="card-note">Gesamte Einnahmen</div>
-          </div>
-          <div class="card">
-            <div class="card-label">Arbeitszeit</div>
-            <div class="card-value">0 h</div>
-            <div class="card-note">Bisher gearbeitet</div>
-          </div>
-        </div>
-
-        <div class="section-title">Auftragskategorien</div>
-
-        <div class="list-row">
-          <div><strong>🖥️ Dateneingabe</strong><small>Einfache Büroarbeit</small></div>
-          <span class="pill">Einsteiger</span>
-        </div>
-        <div class="list-row">
-          <div><strong>📝 Korrekturlesen</strong><small>Texte prüfen und verbessern</small></div>
-          <span class="pill">Mittel</span>
-        </div>
-        <div class="list-row">
-          <div><strong>📊 Datenanalyse</strong><small>Tabellen und Auswertungen</small></div>
-          <span class="pill">Fortgeschritten</span>
-        </div>
-
-        <div class="empty-state">
-          <div class="big">💼</div>
-          Das Jobportal mit Arbeitsaufträgen,
-          Zeitverbrauch, Bezahlung und Energieverbrauch
-          folgt in Phase 4.
-        </div>
-      `;
-
-    case "sleep":
-      return `
-        <h2>Sleep Manager</h2>
-        <p class="app-subtitle">
-          Erholung ist wichtig. Plane deinen nächsten Tag.
-        </p>
-
-        <div class="big-banner">
-          <h3>REST & RECOVERY</h3>
-          <p>Schlaf regeneriert deine Energie und bringt dich in den nächsten Tag.</p>
-        </div>
-
-        <div class="app-grid">
-          <div class="card">
-            <div class="card-label">Aktuelle Uhrzeit</div>
-            <div class="card-value">${getTimeString()}</div>
-            <div class="card-note">Tag ${GAME.day}</div>
-          </div>
-          <div class="card">
-            <div class="card-label">Energie</div>
-            <div class="card-value positive">${Math.round(GAME.energy)}%</div>
-            <div class="card-note">Aktueller Zustand</div>
-          </div>
-        </div>
-
-        <div class="section-title">Schlafplanung</div>
-
-        <div class="card">
-          <p style="font-size:12px;color:#b8c8dd;line-height:1.6">
-            Dein Schlafsystem wird später verschiedene
-            Schlafzeiten, Energie-Regeneration und
-            den Tageswechsel berücksichtigen.
-          </p>
-          <button class="action-button"
-            onclick="notify('Das Schlafsystem wird in Phase 2 integriert.')">
-            Schlafen
-          </button>
-        </div>
-
-        <div class="section-title">Hinweis</div>
-        <div class="list-row">
-          <div>
-            <strong>Deine Energie im Blick behalten</strong>
-            <small>Arbeiten und lange Tage kosten Kraft.</small>
-          </div>
-          <span>⚡</span>
-        </div>
-      `;
-
-    case "mail":
-      return `
-        <h2>Mailbox</h2>
-        <p class="app-subtitle">
-          Deine persönlichen Nachrichten und Benachrichtigungen.
-        </p>
-
-        <div class="big-banner">
-          <h3>INBOX</h3>
-          <p>Bleibe über wichtige Ereignisse und Nachrichten informiert.</p>
-        </div>
-
-        <div class="mail-item">
-          <strong>Willkommen bei DEBTLINE</strong>
-          <p>
-            Willkommen in deinem neuen digitalen Arbeitsplatz.
-            Hier erhältst du künftig Nachrichten von Banken,
-            Auftraggebern, Unternehmen und anderen Kontakten.
-          </p>
-          <small>DEBTLINE SYSTEM · Heute</small>
-        </div>
-
-        <div class="mail-item">
-          <strong>Wichtige Erinnerung: Deine Schulden</strong>
-          <p>
-            Denke daran, deine wöchentlichen Raten rechtzeitig
-            zu bezahlen. Eine versäumte Zahlung kann schwerwiegende
-            Folgen haben.
-          </p>
-          <small>FINANCIAL SYSTEM · Heute</small>
-        </div>
-
-        <div class="empty-state">
-          <div class="big">✉️</div>
-          Neue Nachrichten, Angebote und Ereignisse
-          werden später automatisch hier erscheinen.
-        </div>
-      `;
-  }
-
-  return "";
-}
-
-/* ==================================
-   START MENU
-================================== */
-
-function createMenu() {
-  const container = document.getElementById("menuItems");
-  container.innerHTML = "";
-
-  Object.keys(APPS).forEach(id => {
-    const app = APPS[id];
-    const item = document.createElement("div");
-
-    item.className = "menu-item";
-
-    item.innerHTML = `
-      <span>${app.icon}</span>
-      <b>${app.name}</b>
-    `;
-
-    item.onclick = () => {
-      openApp(id);
-      document.getElementById("startMenu").classList.add("hidden");
-    };
-
-    container.appendChild(item);
-  });
-}
-
-document.getElementById("startButton").onclick = () => {
-  document.getElementById("startMenu").classList.toggle("hidden");
-};
-
-document.querySelectorAll(".desktop-icon").forEach(icon => {
-  icon.addEventListener("dblclick",() => {
-    openApp(icon.dataset.app);
-  });
-
-  icon.addEventListener("click",() => {
-    document.querySelectorAll(".desktop-icon")
-      .forEach(i => i.style.background="");
-
-    icon.style.background="#ffffff17";
-  });
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")document.getElementById("startMenu").classList.add("hidden");
 });
-
-/* ==================================
-   NOTIFICATIONS
-================================== */
-
-let notificationTimeout;
-
-function notify(message) {
-  const box = document.getElementById("notification");
-
-  box.textContent = "●  " + message;
-  box.style.display = "block";
-
-  clearTimeout(notificationTimeout);
-
-  notificationTimeout = setTimeout(() => {
-    box.style.display = "none";
-  },3500);
-}
-
-/* ==================================
-   SAVE SYSTEM
-================================== */
-
-function saveGame() {
-  if (!GAME.started) return;
-
-  const data = {
-    difficulty:GAME.difficulty,
-    money:GAME.money,
-    debt:GAME.debt,
-    debtPayment:GAME.debtPayment,
-    day:GAME.day,
-    minutes:GAME.minutes,
-    hunger:GAME.hunger,
-    thirst:GAME.thirst,
-    energy:GAME.energy
-  };
-
-  localStorage.setItem("debtline_save",JSON.stringify(data));
-}
-
-function loadGame() {
-  try {
-    const data = JSON.parse(
-      localStorage.getItem("debtline_save")
-    );
-
-    if (!data) return false;
-
-    Object.assign(GAME,data);
-    GAME.started = true;
-
-    document.getElementById("startScreen").classList.add("hidden");
-    document.getElementById("desktop").classList.remove("hidden");
-    document.getElementById("taskbar").classList.remove("hidden");
-
-    createMenu();
-    updateClock();
-    updateDesktopInfo();
-    updateSurvival();
-    openApp("wallet");
-
-    notify("Spielstand geladen.");
-
-    return true;
-  } catch(e) {
-    console.error("Spielstand konnte nicht geladen werden:",e);
-    return false;
-  }
-}
-
-/* ==================================
-   HELPERS
-================================== */
-
-function formatMoney(value) {
-  return new Intl.NumberFormat("de-DE",{
-    style:"currency",
-    currency:"EUR"
-  }).format(value);
-}
-
-function getTimeString() {
-  const h = Math.floor(GAME.minutes/60);
-  const m = GAME.minutes%60;
-
-  return String(h).padStart(2,"0")+":"+
-         String(m).padStart(2,"0");
-}
-
-document.addEventListener("keydown",e => {
-  if (e.key==="Escape") {
-    document.getElementById("startMenu").classList.add("hidden");
-  }
-});
-
-/* ==================================
-   INITIALIZATION
-================================== */
-
-// Die erste Version startet mit einem neuen Spiel.
-// Der lokale Speicher wird bereits verwendet.
-// Die Ladefunktion bleibt für die nächste Version verfügbar.
-
 </script>
 </body>
 </html>
