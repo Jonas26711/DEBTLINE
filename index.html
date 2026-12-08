@@ -5,378 +5,735 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DEBTLINE OS</title>
+
 <style>
 :root {
-  --blue: #245edb;
-  --dark-blue: #123b8d;
-  --window: #ece9d8;
-  --border: #083c9b;
+  --bg: #080e1b;
+  --panel: #111b2d;
+  --panel2: #17243a;
+  --panel3: #1d2c43;
+  --blue: #3988ff;
+  --blue2: #1762d5;
+  --text: #edf4ff;
+  --muted: #8fa3c0;
+  --border: rgba(155,185,230,.13);
+  --green: #39d99a;
+  --red: #ff657b;
+  --yellow: #f5bd55;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  overflow: hidden;
-  font-family: Tahoma, Verdana, sans-serif;
-  font-size: 12px;
-  background: #245caa;
-  user-select: none;
+  margin:0;
+  overflow:hidden;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  user-select:none;
 }
 
-button { font-family: inherit; cursor: pointer; }
+button { font:inherit; cursor:pointer; }
+.hidden { display:none !important; }
 
-.hidden { display: none !important; }
-
-/* BOOT / START SCREEN */
+/* START SCREEN */
 
 #startScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  background: linear-gradient(145deg,#07152f,#153b79 60%,#050d20);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(ellipse at 70% 20%,#174b86 0%,transparent 40%),
+    radial-gradient(ellipse at 20% 90%,#102d5c 0%,transparent 45%),
+    #070d19;
 }
 
 .start-card {
-  width: min(460px,92vw);
-  padding: 36px;
-  border: 1px solid #5d8bd2;
-  background: rgba(8,20,48,.94);
-  box-shadow: 0 20px 70px #0009;
+  width:min(470px,92vw);
+  padding:40px;
+  background:rgba(13,25,44,.94);
+  border:1px solid #314c72;
+  border-radius:20px;
+  box-shadow:0 30px 100px #0009;
 }
 
 .logo {
-  font-size: 38px;
-  font-weight: bold;
-  letter-spacing: 5px;
-  margin-bottom: 5px;
+  font-size:42px;
+  font-weight:800;
+  letter-spacing:7px;
 }
 
 .subtitle {
-  color: #8bb9fa;
-  letter-spacing: 3px;
-  font-size: 10px;
-  margin-bottom: 32px;
+  color:#65aaff;
+  letter-spacing:3px;
+  font-size:10px;
+  margin-top:5px;
+  margin-bottom:30px;
 }
+
+.start-card p { color:var(--muted); }
 
 .difficulty {
-  width: 100%;
-  padding: 13px;
-  margin: 6px 0;
-  text-align: left;
-  border: 1px solid #456a9e;
-  background: #132d53;
-  color: white;
-  font-size: 13px;
+  width:100%;
+  padding:14px 16px;
+  margin:5px 0;
+  text-align:left;
+  color:var(--text);
+  background:#14243b;
+  border:1px solid #304762;
+  border-radius:10px;
+  transition:.15s;
 }
 
-.difficulty:hover, .difficulty.selected {
-  background: #245db0;
-  border-color: #9dc6ff;
+.difficulty:hover,.difficulty.selected {
+  background:#1b3c69;
+  border-color:#438fff;
 }
 
 #startGame {
-  margin-top: 20px;
-  width: 100%;
-  padding: 14px;
-  background: linear-gradient(#4d9bff,#1453c4);
-  border: 1px solid #91c5ff;
-  color: white;
-  font-weight: bold;
-  font-size: 14px;
+  width:100%;
+  padding:15px;
+  margin-top:20px;
+  color:white;
+  font-weight:700;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(110deg,#2778f5,#1451bb);
+  box-shadow:0 5px 20px #1762d544;
 }
+
+#startGame:hover { filter:brightness(1.15); }
 
 /* DESKTOP */
 
 #desktop {
-  position: fixed;
-  inset: 0 0 36px 0;
+  position:fixed;
+  inset:0 0 64px 0;
+  overflow:hidden;
   background:
-    radial-gradient(ellipse at 70% 65%,#68a9c8 0%,transparent 35%),
-    linear-gradient(150deg,#164a86,#3988b0 55%,#16477a);
-  overflow: hidden;
+    radial-gradient(ellipse at 80% 75%,#153d70 0%,transparent 35%),
+    radial-gradient(ellipse at 15% 15%,#122b50 0%,transparent 40%),
+    linear-gradient(135deg,#080f1e,#0b172b 55%,#101d35);
 }
 
-.desktop-label {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  color: #ffffff80;
-  font-size: 11px;
-  letter-spacing: 3px;
+#desktop::before {
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  border-radius:50%;
+  right:8%;
+  top:12%;
+  background:radial-gradient(circle,#2475c522,transparent 70%);
+  pointer-events:none;
+}
+
+#topbar {
+  position:absolute;
+  left:20px;
+  right:20px;
+  top:17px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:20px;
+  z-index:2;
+  pointer-events:none;
+}
+
+#survivalPanel {
+  width:245px;
+  padding:15px;
+  background:rgba(14,27,46,.84);
+  border:1px solid var(--border);
+  border-radius:14px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 8px 30px #0003;
+  pointer-events:auto;
+}
+
+.panel-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+}
+
+.panel-heading strong {
+  font-size:11px;
+  letter-spacing:1.5px;
+}
+
+.panel-heading span {
+  color:var(--muted);
+  font-size:9px;
+}
+
+.stat-row { margin:11px 0; }
+
+.stat-info {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:6px;
+  font-size:11px;
+}
+
+.stat-name {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#dce8f8;
+}
+
+.stat-symbol {
+  width:22px;
+  height:22px;
+  display:grid;
+  place-items:center;
+  background:#ffffff0d;
+  border-radius:7px;
+  font-size:12px;
+}
+
+.stat-value {
+  color:#c6d5e9;
+  font-weight:600;
+}
+
+.stat-track {
+  height:5px;
+  background:#29384e;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.stat-fill {
+  height:100%;
+  border-radius:10px;
+  transition:width .3s;
+}
+
+#desktopInfo {
+  margin-top:5px;
+  padding:13px 17px;
+  background:rgba(14,27,46,.78);
+  border:1px solid var(--border);
+  border-radius:13px;
+  text-align:right;
+  backdrop-filter:blur(20px);
+  pointer-events:auto;
+}
+
+#desktopInfo .info-title {
+  color:#8da6c9;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+#desktopInfo strong {
+  display:block;
+  font-size:18px;
+  margin-top:4px;
+}
+
+#desktopInfo small {
+  color:var(--muted);
+  font-size:10px;
 }
 
 #icons {
-  display: grid;
-  grid-template-columns: 82px;
-  grid-auto-rows: 90px;
-  padding: 12px;
-  gap: 3px;
-  width: 100px;
+  position:absolute;
+  top:195px;
+  left:18px;
+  display:grid;
+  grid-template-columns:repeat(2,90px);
+  grid-auto-rows:100px;
+  gap:5px;
+  z-index:1;
 }
 
 .desktop-icon {
-  width: 78px;
-  height: 83px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  color: white;
-  text-shadow: 1px 2px 3px #000;
-  cursor: pointer;
-  border: 1px solid transparent;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  border:1px solid transparent;
+  border-radius:11px;
+  color:#e7f0ff;
+  cursor:pointer;
+  transition:.15s;
 }
 
 .desktop-icon:hover {
-  background: #ffffff22;
-  border: 1px dotted white;
+  background:#ffffff12;
+  border-color:#ffffff20;
 }
 
 .desktop-icon .emoji {
-  font-size: 31px;
-  filter: drop-shadow(2px 2px 2px #0006);
+  font-size:29px;
+  filter:drop-shadow(0 3px 5px #0007);
 }
 
 .desktop-icon span:last-child {
-  text-align: center;
-  font-size: 11px;
+  font-size:11px;
+  text-shadow:0 2px 5px #000;
+}
+
+#desktopWatermark {
+  position:absolute;
+  right:27px;
+  bottom:25px;
+  text-align:right;
+  color:#ffffff38;
+  letter-spacing:4px;
+  font-size:11px;
 }
 
 /* TASKBAR */
 
 #taskbar {
-  position: fixed;
-  bottom: 0;
-  height: 36px;
-  width: 100%;
-  z-index: 9000;
-  background: linear-gradient(#3986ed,#1554bd 50%,#1044a5);
-  border-top: 1px solid #76b8ff;
-  display: flex;
-  align-items: center;
-  padding: 3px;
-  gap: 4px;
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  height:64px;
+  z-index:9000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(9,17,30,.88);
+  border-top:1px solid #ffffff12;
+  backdrop-filter:blur(25px);
 }
 
-#startButton {
-  height: 30px;
-  min-width: 90px;
-  border-radius: 0 12px 12px 0;
-  border: 1px solid #77c66c;
-  background: linear-gradient(#72c85c,#267c28);
-  color: white;
-  font-weight: bold;
-  font-size: 13px;
-  text-shadow: 1px 1px #164c17;
+#taskbarCenter {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  max-width:75%;
 }
 
-#taskApps {
-  flex: 1;
-  display: flex;
-  gap: 3px;
-  overflow: hidden;
+#startButton,.task-app {
+  height:43px;
+  min-width:43px;
+  padding:0 12px;
+  border:1px solid transparent;
+  border-radius:10px;
+  color:#e8f1ff;
+  background:transparent;
+  font-size:19px;
+  transition:.15s;
+}
+
+#startButton:hover,.task-app:hover {
+  background:#ffffff15;
 }
 
 .task-app {
-  min-width: 100px;
-  max-width: 180px;
-  height: 28px;
-  color: white;
-  background: linear-gradient(#4487d7,#2457a9);
-  border: 1px solid #78a7e6;
-  text-align: left;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  font-size:14px;
+  min-width:44px;
+  max-width:145px;
 }
 
 .task-app.active {
-  background: linear-gradient(#17417f,#326fc3);
-  border-color: #a4c9ff;
+  background:#ffffff17;
+  border-color:#ffffff20;
 }
 
 #clock {
-  min-width: 85px;
-  height: 30px;
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  align-items: center;
-  color: white;
-  background: #1551a8;
-  border-left: 1px solid #76a8eb;
-  font-size: 11px;
+  position:absolute;
+  right:17px;
+  top:9px;
+  height:45px;
+  min-width:80px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border-radius:9px;
+  font-size:11px;
+  color:#e5efff;
 }
+
+#clock:hover { background:#ffffff12; }
 
 /* START MENU */
 
 #startMenu {
-  position: fixed;
-  z-index: 9500;
-  bottom: 36px;
-  left: 3px;
-  width: 270px;
-  background: var(--window);
-  border: 2px solid #1753b5;
-  box-shadow: 4px 4px 12px #0007;
+  position:fixed;
+  z-index:9500;
+  bottom:73px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(540px,94vw);
+  padding:24px;
+  border:1px solid #ffffff1b;
+  border-radius:17px;
+  background:rgba(17,29,48,.96);
+  box-shadow:0 25px 80px #0009;
+  backdrop-filter:blur(30px);
 }
 
-.menu-header {
-  padding: 17px;
-  background: linear-gradient(#4289e5,#1549a0);
-  color: white;
-  font-weight: bold;
-  font-size: 17px;
+.menu-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+
+.menu-top strong { font-size:15px; }
+.menu-top small { color:var(--muted); }
+
+#menuItems {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
 }
 
 .menu-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px;
-  cursor: pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:15px 4px;
+  border-radius:10px;
+  cursor:pointer;
+  color:#eaf2ff;
 }
 
-.menu-item:hover { background: #c8dafa; }
+.menu-item:hover { background:#ffffff12; }
+.menu-item span { font-size:25px; }
+.menu-item b { font-size:11px; font-weight:500; }
 
-.menu-item b { font-size: 13px; }
+.menu-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:20px;
+  padding-top:15px;
+  border-top:1px solid var(--border);
+}
+
+.menu-footer button {
+  background:#243751;
+  color:white;
+  border:1px solid #405575;
+  border-radius:8px;
+  padding:8px 12px;
+}
 
 /* WINDOWS */
 
 .game-window {
-  position: absolute;
-  left: 150px;
-  top: 70px;
-  width: 620px;
-  height: 430px;
-  max-width: calc(100vw - 20px);
-  max-height: calc(100% - 15px);
-  min-width: 280px;
-  min-height: 180px;
-  background: var(--window);
-  border: 2px solid var(--border);
-  box-shadow: 4px 5px 12px #0007;
-  display: flex;
-  flex-direction: column;
+  position:absolute;
+  left:170px;
+  top:75px;
+  width:720px;
+  height:510px;
+  max-width:calc(100vw - 20px);
+  max-height:calc(100% - 15px);
+  min-width:300px;
+  min-height:200px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid #ffffff24;
+  border-radius:13px;
+  background:#111c2e;
+  box-shadow:0 25px 80px #0009;
 }
 
 .titlebar {
-  height: 28px;
-  flex-shrink: 0;
-  background: linear-gradient(90deg,#1250b8,#3987eb);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 3px 4px 3px 8px;
-  font-weight: bold;
-  cursor: move;
+  height:48px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 12px 0 17px;
+  background:#17263b;
+  border-bottom:1px solid var(--border);
+  color:#eaf2ff;
+  font-size:13px;
+  font-weight:600;
+  cursor:move;
 }
 
-.window-controls { display: flex; gap: 3px; }
+.titlebar-title {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.titlebar-title span:first-child { font-size:17px; }
+
+.window-controls { display:flex; gap:5px; }
 
 .win-control {
-  width: 21px;
-  height: 20px;
-  border: 1px solid white;
-  background: linear-gradient(#8db8ef,#2457b0);
-  color: white;
-  font-weight: bold;
-  padding: 0;
+  width:29px;
+  height:27px;
+  border:0;
+  border-radius:6px;
+  color:#cbd9ed;
+  background:transparent;
+  font-size:13px;
 }
 
-.win-control.close {
-  background: linear-gradient(#f28d7e,#c52a20);
-}
+.win-control:hover { background:#ffffff18; }
+.win-control.close:hover { background:#d83c50;color:white; }
 
 .window-menu {
-  height: 25px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 0 10px;
-  background: #ece9d8;
-  border-bottom: 1px solid #c5c2b5;
+  height:34px;
+  display:flex;
+  align-items:center;
+  gap:21px;
+  padding:0 18px;
+  color:#91a5c1;
+  background:#111d30;
+  border-bottom:1px solid var(--border);
+  font-size:11px;
+  flex-shrink:0;
 }
 
 .window-content {
-  flex: 1;
-  padding: 18px;
-  overflow: auto;
-  background: #f4f3ec;
-  color: #222;
-  user-select: text;
+  flex:1;
+  overflow:auto;
+  padding:22px;
+  background:#0d1728;
+  color:var(--text);
+  user-select:text;
 }
 
-.window-content h2 { margin-top: 0; }
-
-.info-panel {
-  background: white;
-  border: 1px solid #aaa;
-  padding: 13px;
-  margin: 10px 0;
+.window-content h2 {
+  margin:0 0 5px;
+  font-size:21px;
+  font-weight:650;
 }
 
-.placeholder {
-  text-align: center;
-  padding: 45px 10px;
-  color: #777;
+.app-subtitle {
+  margin:0 0 22px;
+  color:var(--muted);
+  font-size:12px;
 }
-
-.placeholder .big { font-size: 42px; }
 
 .window-status {
-  padding: 4px 8px;
-  height: 22px;
-  border-top: 1px solid #ccc;
-  background: #ece9d8;
-  color: #555;
-  flex-shrink: 0;
-  font-size: 10px;
+  height:27px;
+  display:flex;
+  align-items:center;
+  padding:0 13px;
+  color:#7288a7;
+  background:#111d30;
+  border-top:1px solid var(--border);
+  flex-shrink:0;
+  font-size:10px;
 }
 
-button.old-button {
-  background: linear-gradient(#fff,#ddd);
-  border: 1px solid #777;
-  padding: 6px 14px;
+/* APP UI COMPONENTS */
+
+.app-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
 }
 
-button.old-button:hover { background: #dceaff; }
+.app-grid.three {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.card {
+  padding:17px;
+  background:linear-gradient(145deg,#17263b,#121e30);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+.card-label {
+  color:#8da3c1;
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.card-value {
+  margin-top:9px;
+  font-size:25px;
+  font-weight:700;
+  letter-spacing:-.5px;
+}
+
+.card-note {
+  margin-top:7px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.positive { color:var(--green); }
+.negative { color:var(--red); }
+.warning { color:var(--yellow); }
+
+.section-title {
+  margin:22px 0 11px;
+  font-size:13px;
+  font-weight:650;
+}
+
+.list-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 14px;
+  margin:7px 0;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#152338;
+}
+
+.list-row small {
+  display:block;
+  margin-top:4px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.pill {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  background:#24436a;
+  color:#8fc0ff;
+}
+
+.action-button {
+  padding:9px 14px;
+  border:1px solid #4388e9;
+  border-radius:8px;
+  background:#2367c6;
+  color:white;
+  font-size:11px;
+}
+
+.action-button:hover { filter:brightness(1.15); }
+
+.secondary-button {
+  padding:9px 14px;
+  border:1px solid #3b506c;
+  border-radius:8px;
+  background:#1b2b42;
+  color:#d9e7fa;
+  font-size:11px;
+}
+
+.big-banner {
+  padding:22px;
+  margin-bottom:16px;
+  border:1px solid #2862a2;
+  border-radius:13px;
+  background:linear-gradient(110deg,#163d6d,#172e4d);
+}
+
+.big-banner h3 { margin:0 0 7px; font-size:16px; }
+.big-banner p { margin:0; color:#b5c9e5; font-size:11px; }
+
+.empty-state {
+  padding:30px 12px;
+  text-align:center;
+  border:1px dashed #344965;
+  border-radius:12px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.empty-state .big { font-size:32px; margin-bottom:10px; }
+
+.chart-placeholder {
+  height:130px;
+  display:flex;
+  align-items:flex-end;
+  gap:7px;
+  padding:12px 10px 0;
+  margin-top:15px;
+  border-bottom:1px solid #344965;
+  background:linear-gradient(180deg,#1e5b9c15,transparent);
+}
+
+.chart-placeholder span {
+  flex:1;
+  border-radius:4px 4px 0 0;
+  background:linear-gradient(#438fff,#1c579b);
+  opacity:.8;
+}
+
+.mail-item {
+  padding:15px;
+  margin-bottom:9px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#152338;
+}
+
+.mail-item strong { font-size:12px; }
+.mail-item p { color:#b2c2d8; font-size:11px; line-height:1.5; }
+.mail-item small { color:#7189a8; font-size:10px; }
 
 #notification {
-  position: fixed;
-  right: 12px;
-  bottom: 48px;
-  z-index: 9800;
-  padding: 12px 18px;
-  background: #fffbe4;
-  border: 1px solid #b2a56b;
-  box-shadow: 2px 3px 8px #0005;
-  max-width: 280px;
-  display: none;
+  position:fixed;
+  right:20px;
+  bottom:80px;
+  z-index:9800;
+  max-width:300px;
+  padding:15px 18px;
+  border:1px solid #ffffff25;
+  border-radius:12px;
+  background:rgba(22,39,62,.96);
+  box-shadow:0 12px 40px #0008;
+  color:#edf5ff;
+  font-size:12px;
+  display:none;
+  backdrop-filter:blur(20px);
 }
 
-@media(max-width:600px) {
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+  #topbar { left:10px;right:10px;top:10px; }
+  #survivalPanel { width:205px;padding:11px; }
+  #desktopInfo { padding:10px; }
   #icons {
-    grid-template-columns: 72px 72px;
-    grid-auto-rows: 78px;
+    top:195px;
+    left:5px;
+    grid-template-columns:repeat(2,75px);
+    grid-auto-rows:85px;
   }
+  .desktop-icon .emoji { font-size:25px; }
+  #taskbarCenter { max-width:75%;gap:2px; }
+  .task-app { max-width:65px;padding:0 5px; }
+  #clock { right:3px;min-width:65px;font-size:9px; }
   .game-window {
-    left: 5px !important;
-    top: 5px !important;
-    width: calc(100vw - 10px) !important;
-    height: calc(100% - 10px) !important;
+    left:5px !important;
+    top:5px !important;
+    width:calc(100vw - 10px) !important;
+    height:calc(100% - 10px) !important;
   }
-  .task-app { min-width: 42px; font-size: 10px; }
+  .app-grid.three { grid-template-columns:1fr; }
+  .window-content { padding:14px; }
+  #menuItems { grid-template-columns:repeat(3,1fr); }
+}
+
+@media(max-width:430px) {
+  #desktopInfo { display:none; }
+  #survivalPanel { width:190px; }
+  .app-grid { grid-template-columns:1fr; }
 }
 </style>
 </head>
+
 <body>
 
 <!-- START SCREEN -->
@@ -385,6 +742,7 @@ button.old-button:hover { background: #dceaff; }
   <div class="start-card">
     <div class="logo">DEBTLINE</div>
     <div class="subtitle">FINANCIAL SURVIVAL SIMULATOR</div>
+
     <p>Wähle deinen Schwierigkeitsgrad.</p>
 
     <button class="difficulty selected" data-level="easy">
@@ -401,8 +759,9 @@ button.old-button:hover { background: #dceaff; }
     </button>
 
     <button id="startGame">SYSTEM STARTEN →</button>
-    <p style="font-size:10px;color:#8daed8;margin-top:22px">
-      DEBTOS 2004 · VERSION 0.1
+
+    <p style="font-size:10px;color:#7895bb;margin-top:22px">
+      DEBTOS · VERSION 0.2
     </p>
   </div>
 </div>
@@ -411,10 +770,69 @@ button.old-button:hover { background: #dceaff; }
 
 <div id="desktop" class="hidden">
 
+  <div id="topbar">
+
+    <div id="survivalPanel">
+      <div class="panel-heading">
+        <strong>SURVIVAL STATUS</strong>
+        <span>LIVE</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-info">
+          <div class="stat-name">
+            <span class="stat-symbol">🍔</span>
+            Hunger
+          </div>
+          <span class="stat-value" id="hungerValue">100%</span>
+        </div>
+        <div class="stat-track">
+          <div class="stat-fill" id="hungerBar"
+               style="width:100%;background:#f5bd55"></div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-info">
+          <div class="stat-name">
+            <span class="stat-symbol">💧</span>
+            Durst
+          </div>
+          <span class="stat-value" id="thirstValue">100%</span>
+        </div>
+        <div class="stat-track">
+          <div class="stat-fill" id="thirstBar"
+               style="width:100%;background:#42baff"></div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-info">
+          <div class="stat-name">
+            <span class="stat-symbol">⚡</span>
+            Energie
+          </div>
+          <span class="stat-value" id="energyValue">100%</span>
+        </div>
+        <div class="stat-track">
+          <div class="stat-fill" id="energyBar"
+               style="width:100%;background:#43d99b"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="desktopInfo">
+      <div class="info-title">DEBTLINE FINANCIAL SYSTEM</div>
+      <strong id="desktopMoney">0,00 €</strong>
+      <small id="desktopDay">TAG 1 · 08:00 UHR</small>
+    </div>
+
+  </div>
+
   <div id="icons">
 
     <div class="desktop-icon" data-app="wallet">
-      <span class="emoji">💰</span>
+      <span class="emoji">💳</span>
       <span>Wallet</span>
     </div>
 
@@ -429,18 +847,13 @@ button.old-button:hover { background: #dceaff; }
     </div>
 
     <div class="desktop-icon" data-app="food">
-      <span class="emoji">🍔</span>
+      <span class="emoji">🛒</span>
       <span>GigaRando</span>
     </div>
 
     <div class="desktop-icon" data-app="work">
       <span class="emoji">💼</span>
       <span>WorkHub</span>
-    </div>
-
-    <div class="desktop-icon" data-app="stats">
-      <span class="emoji">📊</span>
-      <span>LifeStats</span>
     </div>
 
     <div class="desktop-icon" data-app="sleep">
@@ -455,14 +868,19 @@ button.old-button:hover { background: #dceaff; }
 
   </div>
 
-  <div class="desktop-label">DEBTOS 2004</div>
+  <div id="desktopWatermark">
+    DEBTLINE FINANCIAL OS
+  </div>
 </div>
 
 <!-- TASKBAR -->
 
 <div id="taskbar" class="hidden">
-  <button id="startButton">⊞ Start</button>
-  <div id="taskApps"></div>
+  <div id="taskbarCenter">
+    <button id="startButton" title="Startmenü">⊞</button>
+    <div id="taskApps"></div>
+  </div>
+
   <div id="clock">
     <span id="clockTime">08:00</span>
     <span id="clockDate">Tag 1</span>
@@ -472,10 +890,16 @@ button.old-button:hover { background: #dceaff; }
 <!-- START MENU -->
 
 <div id="startMenu" class="hidden">
-  <div class="menu-header">DEBTOS 2004</div>
+  <div class="menu-top">
+    <strong>DEBTLINE</strong>
+    <small>Dein Arbeitsplatz</small>
+  </div>
+
   <div id="menuItems"></div>
-  <div style="padding:10px;background:#d4d0c4;border-top:1px solid #aaa">
-    <button class="old-button" onclick="location.reload()">Abmelden</button>
+
+  <div class="menu-footer">
+    <span style="font-size:11px;color:#a6bad5">DEBTOS USER</span>
+    <button onclick="location.reload()">⏻ Abmelden</button>
   </div>
 </div>
 
@@ -483,88 +907,86 @@ button.old-button:hover { background: #dceaff; }
 
 <script>
 /* ==================================
-   DEBTLINE - CORE SYSTEM
+   DEBTLINE CORE
 ================================== */
 
 const APPS = {
   wallet: {
-    name: "Wallet",
-    icon: "💰",
-    description: "Finanzübersicht"
+    name:"Wallet",
+    icon:"💳",
+    description:"Finanzübersicht"
   },
   tradex: {
-    name: "TradeX",
-    icon: "📈",
-    description: "Aktienhandel"
+    name:"TradeX",
+    icon:"📈",
+    description:"Aktienhandel"
   },
   news: {
-    name: "DailyWire",
-    icon: "📰",
-    description: "Wirtschaftsnachrichten"
+    name:"DailyWire",
+    icon:"📰",
+    description:"Wirtschaftsnachrichten"
   },
   food: {
-    name: "GigaRando",
-    icon: "🍔",
-    description: "Lebensmittel"
+    name:"GigaRando",
+    icon:"🛒",
+    description:"Lebensmittel und Versorgung"
   },
   work: {
-    name: "WorkHub",
-    icon: "💼",
-    description: "Arbeitsaufträge"
-  },
-  stats: {
-    name: "LifeStats",
-    icon: "📊",
-    description: "Spielerstatus"
+    name:"WorkHub",
+    icon:"💼",
+    description:"Aufträge und Arbeit"
   },
   sleep: {
-    name: "Sleep",
-    icon: "🌙",
-    description: "Schlaf und Tagesabschluss"
+    name:"Sleep",
+    icon:"🌙",
+    description:"Schlaf und Tagesabschluss"
   },
   mail: {
-    name: "Mailbox",
-    icon: "✉️",
-    description: "Nachrichten"
+    name:"Mailbox",
+    icon:"✉️",
+    description:"Nachrichten"
   }
 };
 
 const DIFFICULTIES = {
   easy: {
-    name: "Leicht",
-    money: 2000,
-    debt: 1000
+    name:"Leicht",
+    money:2000,
+    debt:1000
   },
   normal: {
-    name: "Normal",
-    money: 1000,
-    debt: 2500
+    name:"Normal",
+    money:1000,
+    debt:2500
   },
   hard: {
-    name: "Hard",
-    money: 500,
-    debt: 4000
+    name:"Hard",
+    money:500,
+    debt:4000
   },
   nightmare: {
-    name: "Nightmare",
-    money: 200,
-    debt: 6000
+    name:"Nightmare",
+    money:200,
+    debt:6000
   }
 };
 
 const GAME = {
-  started: false,
-  difficulty: "easy",
-  money: 0,
-  debt: 25000,
-  debtPayment: 1000,
-  day: 1,
-  minutes: 480,
-  speed: 2,
-  paused: false,
-  windows: {},
-  activeWindow: null,
-  nextZ: 10
+  started:false,
+  difficulty:"easy",
+  money:0,
+  debt:25000,
+  debtPayment:1000,
+  day:1,
+  minutes:480,
+  speed:2,
+  paused:false,
+  hunger:100,
+  thirst:100,
+  energy:100,
+  windows:{},
+  activeWindow:null,
+  nextZ:10
 };
 
 /* ==================================
@@ -598,29 +1020,34 @@ function startGame() {
   document.getElementById("taskbar").classList.remove("hidden");
 
   createMenu();
+  updateClock();
+  updateDesktopInfo();
+  updateSurvival();
 
-  notify("Willkommen bei DEBTOS 2004!");
+  notify("Willkommen bei DEBTLINE. Viel Erfolg!");
 
   saveGame();
-  updateClock();
-
   openApp("wallet");
 }
 
 /* ==================================
-   CLOCK SYSTEM
+   CLOCK
 ================================== */
 
 function updateClock() {
   const h = Math.floor(GAME.minutes / 60);
   const m = GAME.minutes % 60;
 
-  document.getElementById("clockTime").textContent =
+  const time =
     String(h).padStart(2,"0") + ":" +
     String(m).padStart(2,"0");
 
+  document.getElementById("clockTime").textContent = time;
   document.getElementById("clockDate").textContent =
     "Tag " + GAME.day;
+
+  document.getElementById("desktopDay").textContent =
+    "TAG " + GAME.day + " · " + time + " UHR";
 }
 
 function advanceTime(minutes) {
@@ -636,6 +1063,7 @@ function advanceTime(minutes) {
   }
 
   updateClock();
+  updateDesktopInfo();
   saveGame();
 }
 
@@ -644,7 +1072,34 @@ setInterval(() => {
   if (document.hidden) return;
 
   advanceTime(GAME.speed);
-}, 1000);
+},1000);
+
+/* ==================================
+   DESKTOP STATUS
+================================== */
+
+function updateDesktopInfo() {
+  document.getElementById("desktopMoney").textContent =
+    formatMoney(GAME.money);
+}
+
+function updateSurvival() {
+  const stats = [
+    ["hunger",GAME.hunger],
+    ["thirst",GAME.thirst],
+    ["energy",GAME.energy]
+  ];
+
+  stats.forEach(([name,value]) => {
+    const safe = Math.max(0,Math.min(100,value));
+
+    document.getElementById(name+"Value").textContent =
+      Math.round(safe) + "%";
+
+    document.getElementById(name+"Bar").style.width =
+      safe + "%";
+  });
+}
 
 /* ==================================
    WINDOW SYSTEM
@@ -662,48 +1117,53 @@ function openApp(id) {
   }
 
   const app = APPS[id];
-
   const win = document.createElement("div");
+
   win.className = "game-window";
   win.dataset.app = id;
 
   const offset = Object.keys(GAME.windows).length * 24;
 
-  win.style.left = (140 + offset) + "px";
-  win.style.top = (55 + offset) + "px";
+  win.style.left = (140+offset)+"px";
+  win.style.top = (55+offset)+"px";
   win.style.zIndex = ++GAME.nextZ;
 
   win.innerHTML = `
     <div class="titlebar">
-      <span>${app.icon} ${app.name}</span>
+      <div class="titlebar-title">
+        <span>${app.icon}</span>
+        <span>${app.name}</span>
+      </div>
+
       <div class="window-controls">
-        <button class="win-control minimize">_</button>
+        <button class="win-control minimize">−</button>
         <button class="win-control maximize">□</button>
-        <button class="win-control close">X</button>
+        <button class="win-control close">✕</button>
       </div>
     </div>
+
     <div class="window-menu">
       <span>Datei</span>
       <span>Bearbeiten</span>
       <span>Ansicht</span>
       <span>Hilfe</span>
     </div>
+
     <div class="window-content">
       ${getAppContent(id)}
     </div>
+
     <div class="window-status">
-      DEBTOS SYSTEM · ${app.description}
+      DEBTLINE SYSTEM · ${app.description}
     </div>
   `;
 
   document.getElementById("desktop").appendChild(win);
-
   GAME.windows[id] = win;
 
-  win.addEventListener("mousedown", () => focusWindow(id));
+  win.addEventListener("mousedown",() => focusWindow(id));
 
   win.querySelector(".close").onclick = () => closeApp(id);
-
   win.querySelector(".minimize").onclick = () => minimizeApp(id);
 
   win.querySelector(".maximize").onclick = () => {
@@ -740,7 +1200,7 @@ function focusWindow(id) {
   GAME.activeWindow = id;
 
   document.querySelectorAll(".task-app").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.app === id);
+    btn.classList.toggle("active",btn.dataset.app === id);
   });
 }
 
@@ -775,9 +1235,12 @@ function minimizeApp(id) {
 
 function createTaskButton(id) {
   const btn = document.createElement("button");
+
   btn.className = "task-app";
   btn.dataset.app = id;
-  btn.textContent = APPS[id].icon + " " + APPS[id].name;
+  btn.textContent = APPS[id].icon;
+
+  btn.title = APPS[id].name;
 
   btn.onclick = () => {
     const win = GAME.windows[id];
@@ -803,9 +1266,9 @@ function makeDraggable(win) {
   const bar = win.querySelector(".titlebar");
 
   let dragging = false;
-  let startX, startY, originalX, originalY;
+  let startX,startY,originalX,originalY;
 
-  bar.addEventListener("pointerdown", e => {
+  bar.addEventListener("pointerdown",e => {
     if (e.target.closest("button")) return;
     if (win.dataset.maximized === "true") return;
 
@@ -819,23 +1282,23 @@ function makeDraggable(win) {
     bar.setPointerCapture(e.pointerId);
   });
 
-  bar.addEventListener("pointermove", e => {
+  bar.addEventListener("pointermove",e => {
     if (!dragging) return;
 
-    const x = originalX + e.clientX - startX;
-    const y = originalY + e.clientY - startY;
+    const x = originalX + e.clientX-startX;
+    const y = originalY + e.clientY-startY;
 
     win.style.left = Math.max(
-      0, Math.min(x, window.innerWidth - 80)
-    ) + "px";
+      0,Math.min(x,window.innerWidth-80)
+    )+"px";
 
     win.style.top = Math.max(
-      0, Math.min(y, window.innerHeight - 80)
-    ) + "px";
+      0,Math.min(y,window.innerHeight-80)
+    )+"px";
   });
 
-  bar.addEventListener("pointerup", () => dragging = false);
-  bar.addEventListener("pointercancel", () => dragging = false);
+  bar.addEventListener("pointerup",() => dragging=false);
+  bar.addEventListener("pointercancel",() => dragging=false);
 }
 
 /* ==================================
@@ -847,101 +1310,376 @@ function getAppContent(id) {
 
     case "wallet":
       return `
-        <h2>💰 Wallet</h2>
-        <p>Deine finanzielle Übersicht.</p>
-        <div class="info-panel">
-          <small>VERFÜGBARES GUTHABEN</small>
-          <h1 id="walletBalance">${formatMoney(GAME.money)}</h1>
+        <h2>Finanzübersicht</h2>
+        <p class="app-subtitle">
+          Willkommen zurück. Hier findest du deine finanzielle Situation.
+        </p>
+
+        <div class="app-grid">
+          <div class="card">
+            <div class="card-label">Verfügbares Guthaben</div>
+            <div class="card-value" id="walletBalance">
+              ${formatMoney(GAME.money)}
+            </div>
+            <div class="card-note positive">Dein aktueller Kontostand</div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Gesamtschulden</div>
+            <div class="card-value negative">
+              ${formatMoney(GAME.debt)}
+            </div>
+            <div class="card-note">Noch nicht zurückgezahlt</div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Nächste Rate</div>
+            <div class="card-value warning">
+              ${formatMoney(GAME.debtPayment)}
+            </div>
+            <div class="card-note">Wöchentlich fällig</div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Investitionen</div>
+            <div class="card-value">0,00 €</div>
+            <div class="card-note">Noch keine offenen Positionen</div>
+          </div>
         </div>
-        <div class="info-panel">
-          <b>Schulden</b>
-          <h2>${formatMoney(GAME.debt)}</h2>
-          <small>Wöchentliche Rate: ${formatMoney(GAME.debtPayment)}</small>
+
+        <div class="section-title">Letzte Aktivitäten</div>
+
+        <div class="list-row">
+          <div>
+            <strong>DEBTLINE Konto eröffnet</strong>
+            <small>System · Heute</small>
+          </div>
+          <span class="positive">+ ${formatMoney(GAME.money)}</span>
         </div>
-        <p>Transaktionshistorie</p>
-        <div class="info-panel">
-          Dein Konto wurde eröffnet.
+
+        <div class="list-row">
+          <div>
+            <strong>Ausstehende Schulden</strong>
+            <small>Kreditgeber · Offener Betrag</small>
+          </div>
+          <span class="negative">${formatMoney(GAME.debt)}</span>
+        </div>
+
+        <div class="section-title">Finanzielle Entwicklung</div>
+        <div class="empty-state">
+          <div class="big">📊</div>
+          Deine Finanzhistorie wird hier angezeigt,
+          sobald Transaktionen stattfinden.
         </div>
       `;
 
     case "tradex":
       return `
-        <h2>📈 TradeX</h2>
-        <p>Willkommen an der Börse.</p>
-        <div class="info-panel">
-          <b>Aktienhandel</b>
-          <p>Das Börsensystem wird in Phase 3 integriert.</p>
-          <p>Geplant: 100 Unternehmen, Watchlist,
-          Kursdiagramme und Limitorders.</p>
+        <h2>TradeX</h2>
+        <p class="app-subtitle">
+          Dein Zugang zu den internationalen Finanzmärkten.
+        </p>
+
+        <div class="big-banner">
+          <h3>MARKET OVERVIEW</h3>
+          <p>Die Börse ist geöffnet. Beobachte die Märkte und verwalte deine Investments.</p>
+        </div>
+
+        <div class="app-grid three">
+          <div class="card">
+            <div class="card-label">Marktstatus</div>
+            <div class="card-value positive" style="font-size:17px">● LIVE</div>
+            <div class="card-note">Simulation</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Unternehmen</div>
+            <div class="card-value">100</div>
+            <div class="card-note">Geplant</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Portfolio</div>
+            <div class="card-value">0,00 €</div>
+            <div class="card-note">Investiert: 0 €</div>
+          </div>
+        </div>
+
+        <div class="section-title">Marktübersicht</div>
+
+        <div class="list-row">
+          <div><strong>NASDAQ</strong><small>Technologie</small></div>
+          <span class="pill">Beobachten</span>
+        </div>
+        <div class="list-row">
+          <div><strong>DAX</strong><small>Deutsche Unternehmen</small></div>
+          <span class="pill">Beobachten</span>
+        </div>
+        <div class="list-row">
+          <div><strong>S&P 500</strong><small>US-Großunternehmen</small></div>
+          <span class="pill">Beobachten</span>
+        </div>
+
+        <div class="section-title">Kursentwicklung</div>
+        <div class="card">
+          <div class="card-label">MARKET PERFORMANCE</div>
+          <div class="chart-placeholder">
+            <span style="height:25%"></span>
+            <span style="height:45%"></span>
+            <span style="height:38%"></span>
+            <span style="height:65%"></span>
+            <span style="height:50%"></span>
+            <span style="height:76%"></span>
+            <span style="height:60%"></span>
+            <span style="height:88%"></span>
+            <span style="height:72%"></span>
+            <span style="height:95%"></span>
+          </div>
+          <p class="card-note">Beispielansicht – echte Kursdaten folgen in Phase 3.</p>
+        </div>
+
+        <div class="empty-state" style="margin-top:15px">
+          <div class="big">📈</div>
+          Der Aktienhandel, die 100 Unternehmen,
+          Charts, Kauf und Verkauf sowie Limitorders
+          werden in Phase 3 integriert.
         </div>
       `;
 
     case "news":
       return `
-        <h2>📰 DailyWire</h2>
-        <p>Wirtschaftsnachrichten und Marktberichte.</p>
-        <div class="info-panel">
-          <b>Willkommen bei DailyWire</b>
-          <p>Aktuelle Nachrichten werden in einer
-          späteren Entwicklungsphase integriert.</p>
+        <h2>DailyWire</h2>
+        <p class="app-subtitle">
+          Nachrichten, Wirtschaft und Finanzmärkte.
+        </p>
+
+        <div class="big-banner">
+          <h3>THE DAILY BRIEFING</h3>
+          <p>Deine tägliche Übersicht über die Weltwirtschaft.</p>
+        </div>
+
+        <div class="section-title">Top Stories</div>
+
+        <div class="mail-item">
+          <span class="pill">WIRTSCHAFT</span>
+          <h3 style="font-size:14px">Die Märkte im Überblick</h3>
+          <p>Hier erscheinen künftig aktuelle Meldungen über Börsen,
+          Unternehmen und die Weltwirtschaft.</p>
+          <small>DailyWire · Marktbericht</small>
+        </div>
+
+        <div class="mail-item">
+          <span class="pill">UNTERNEHMEN</span>
+          <h3 style="font-size:14px">Unternehmensnachrichten</h3>
+          <p>Neue Entwicklungen, Quartalszahlen und wichtige
+          Unternehmensentscheidungen.</p>
+          <small>DailyWire · Business</small>
+        </div>
+
+        <div class="mail-item">
+          <span class="pill">MARKTANALYSE</span>
+          <h3 style="font-size:14px">Was bewegt die Börse?</h3>
+          <p>Analysen und Hinweise auf mögliche Veränderungen
+          an den Finanzmärkten.</p>
+          <small>DailyWire · Analyse</small>
+        </div>
+
+        <div class="empty-state">
+          <div class="big">📰</div>
+          Das dynamische Nachrichtensystem und
+          zufällige Wirtschaftsevents folgen in Phase 5.
         </div>
       `;
 
     case "food":
       return `
-        <h2>🍔 GigaRando</h2>
-        <p>Dein Lebensmittel-Lieferdienst.</p>
-        <div class="info-panel">
-          Noch keine Produkte verfügbar.
-          <p>Der Shop wird in Phase 4 integriert.</p>
+        <h2>GigaRando</h2>
+        <p class="app-subtitle">
+          Lebensmittel und Getränke direkt zu dir.
+        </p>
+
+        <div class="big-banner">
+          <h3>GIGARANDO DELIVERY</h3>
+          <p>Bestelle Essen und Getränke, um deinen Alltag zu überstehen.</p>
+        </div>
+
+        <div class="app-grid three">
+          <div class="card">
+            <div style="font-size:27px">🍔</div>
+            <div class="card-label">Lebensmittel</div>
+            <div class="card-note">Essen für deinen Hunger</div>
+          </div>
+          <div class="card">
+            <div style="font-size:27px">🥤</div>
+            <div class="card-label">Getränke</div>
+            <div class="card-note">Gegen deinen Durst</div>
+          </div>
+          <div class="card">
+            <div style="font-size:27px">🍳</div>
+            <div class="card-label">Zubereitung</div>
+            <div class="card-note">Später selbst kochen</div>
+          </div>
+        </div>
+
+        <div class="section-title">Beliebte Kategorien</div>
+
+        <div class="list-row">
+          <div><strong>Fast Food</strong><small>Burger, Pizza und mehr</small></div>
+          <span class="pill">Kategorie</span>
+        </div>
+        <div class="list-row">
+          <div><strong>Supermarkt</strong><small>Lebensmittel für zu Hause</small></div>
+          <span class="pill">Kategorie</span>
+        </div>
+        <div class="list-row">
+          <div><strong>Getränke</strong><small>Wasser, Säfte und Softdrinks</small></div>
+          <span class="pill">Kategorie</span>
+        </div>
+
+        <div class="empty-state">
+          <div class="big">🛒</div>
+          Der Shop, Warenkorb, Lagerbestand und
+          die Auswirkungen auf deine Statuswerte
+          folgen in Phase 4.
         </div>
       `;
 
     case "work":
       return `
-        <h2>💼 WorkHub</h2>
-        <p>Finde Aufträge und verdiene Geld.</p>
-        <div class="info-panel">
-          <b>Keine aktiven Aufträge</b>
-          <p>Das Auftragssystem folgt in Phase 4.</p>
-        </div>
-      `;
+        <h2>WorkHub</h2>
+        <p class="app-subtitle">
+          Finde Aufträge, arbeite und verdiene Geld.
+        </p>
 
-    case "stats":
-      return `
-        <h2>📊 LifeStats</h2>
-        <p>Dein aktueller Zustand.</p>
-        <div class="info-panel">
-          <b>Hunger</b>
-          <p>100 / 100</p>
-          <b>Durst</b>
-          <p>100 / 100</p>
-          <b>Energie</b>
-          <p>100 / 100</p>
+        <div class="big-banner">
+          <h3>YOUR NEXT OPPORTUNITY</h3>
+          <p>Deine Zeit ist Geld. Finde einen Auftrag, der sich lohnt.</p>
+        </div>
+
+        <div class="app-grid three">
+          <div class="card">
+            <div class="card-label">Offene Aufträge</div>
+            <div class="card-value">—</div>
+            <div class="card-note">Jobbörse</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Verdient</div>
+            <div class="card-value">0 €</div>
+            <div class="card-note">Gesamte Einnahmen</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Arbeitszeit</div>
+            <div class="card-value">0 h</div>
+            <div class="card-note">Bisher gearbeitet</div>
+          </div>
+        </div>
+
+        <div class="section-title">Auftragskategorien</div>
+
+        <div class="list-row">
+          <div><strong>🖥️ Dateneingabe</strong><small>Einfache Büroarbeit</small></div>
+          <span class="pill">Einsteiger</span>
+        </div>
+        <div class="list-row">
+          <div><strong>📝 Korrekturlesen</strong><small>Texte prüfen und verbessern</small></div>
+          <span class="pill">Mittel</span>
+        </div>
+        <div class="list-row">
+          <div><strong>📊 Datenanalyse</strong><small>Tabellen und Auswertungen</small></div>
+          <span class="pill">Fortgeschritten</span>
+        </div>
+
+        <div class="empty-state">
+          <div class="big">💼</div>
+          Das Jobportal mit Arbeitsaufträgen,
+          Zeitverbrauch, Bezahlung und Energieverbrauch
+          folgt in Phase 4.
         </div>
       `;
 
     case "sleep":
       return `
-        <h2>🌙 Sleep</h2>
-        <p>Beende deinen aktuellen Tag.</p>
-        <div class="info-panel">
-          <p>Dein Schlafsystem wird später integriert.</p>
-          <p>Aktuelle Uhrzeit: ${getTimeString()}</p>
-          <button class="old-button" onclick="notify('Schlafsystem folgt in Phase 4.')">
+        <h2>Sleep Manager</h2>
+        <p class="app-subtitle">
+          Erholung ist wichtig. Plane deinen nächsten Tag.
+        </p>
+
+        <div class="big-banner">
+          <h3>REST & RECOVERY</h3>
+          <p>Schlaf regeneriert deine Energie und bringt dich in den nächsten Tag.</p>
+        </div>
+
+        <div class="app-grid">
+          <div class="card">
+            <div class="card-label">Aktuelle Uhrzeit</div>
+            <div class="card-value">${getTimeString()}</div>
+            <div class="card-note">Tag ${GAME.day}</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Energie</div>
+            <div class="card-value positive">${Math.round(GAME.energy)}%</div>
+            <div class="card-note">Aktueller Zustand</div>
+          </div>
+        </div>
+
+        <div class="section-title">Schlafplanung</div>
+
+        <div class="card">
+          <p style="font-size:12px;color:#b8c8dd;line-height:1.6">
+            Dein Schlafsystem wird später verschiedene
+            Schlafzeiten, Energie-Regeneration und
+            den Tageswechsel berücksichtigen.
+          </p>
+          <button class="action-button"
+            onclick="notify('Das Schlafsystem wird in Phase 2 integriert.')">
             Schlafen
           </button>
+        </div>
+
+        <div class="section-title">Hinweis</div>
+        <div class="list-row">
+          <div>
+            <strong>Deine Energie im Blick behalten</strong>
+            <small>Arbeiten und lange Tage kosten Kraft.</small>
+          </div>
+          <span>⚡</span>
         </div>
       `;
 
     case "mail":
       return `
-        <h2>✉️ Mailbox</h2>
-        <p>Dein Posteingang.</p>
-        <div class="info-panel">
-          <b>Willkommen bei DEBTOS!</b>
-          <p>Ab jetzt erreichst du hier deine Nachrichten.</p>
-          <small>System · Heute</small>
+        <h2>Mailbox</h2>
+        <p class="app-subtitle">
+          Deine persönlichen Nachrichten und Benachrichtigungen.
+        </p>
+
+        <div class="big-banner">
+          <h3>INBOX</h3>
+          <p>Bleibe über wichtige Ereignisse und Nachrichten informiert.</p>
+        </div>
+
+        <div class="mail-item">
+          <strong>Willkommen bei DEBTLINE</strong>
+          <p>
+            Willkommen in deinem neuen digitalen Arbeitsplatz.
+            Hier erhältst du künftig Nachrichten von Banken,
+            Auftraggebern, Unternehmen und anderen Kontakten.
+          </p>
+          <small>DEBTLINE SYSTEM · Heute</small>
+        </div>
+
+        <div class="mail-item">
+          <strong>Wichtige Erinnerung: Deine Schulden</strong>
+          <p>
+            Denke daran, deine wöchentlichen Raten rechtzeitig
+            zu bezahlen. Eine versäumte Zahlung kann schwerwiegende
+            Folgen haben.
+          </p>
+          <small>FINANCIAL SYSTEM · Heute</small>
+        </div>
+
+        <div class="empty-state">
+          <div class="big">✉️</div>
+          Neue Nachrichten, Angebote und Ereignisse
+          werden später automatisch hier erscheinen.
         </div>
       `;
   }
@@ -955,19 +1693,17 @@ function getAppContent(id) {
 
 function createMenu() {
   const container = document.getElementById("menuItems");
+  container.innerHTML = "";
 
   Object.keys(APPS).forEach(id => {
     const app = APPS[id];
-
     const item = document.createElement("div");
+
     item.className = "menu-item";
 
     item.innerHTML = `
-      <span style="font-size:24px">${app.icon}</span>
-      <div>
-        <b>${app.name}</b><br>
-        <small>${app.description}</small>
-      </div>
+      <span>${app.icon}</span>
+      <b>${app.name}</b>
     `;
 
     item.onclick = () => {
@@ -980,19 +1716,19 @@ function createMenu() {
 }
 
 document.getElementById("startButton").onclick = () => {
-  document.getElementById("startMenu")
-    .classList.toggle("hidden");
+  document.getElementById("startMenu").classList.toggle("hidden");
 };
 
 document.querySelectorAll(".desktop-icon").forEach(icon => {
-  icon.addEventListener("dblclick", () => {
+  icon.addEventListener("dblclick",() => {
     openApp(icon.dataset.app);
   });
 
-  icon.addEventListener("click", () => {
+  icon.addEventListener("click",() => {
     document.querySelectorAll(".desktop-icon")
-      .forEach(i => i.style.background = "");
-    icon.style.background = "#ffffff30";
+      .forEach(i => i.style.background="");
+
+    icon.style.background="#ffffff17";
   });
 });
 
@@ -1005,14 +1741,14 @@ let notificationTimeout;
 function notify(message) {
   const box = document.getElementById("notification");
 
-  box.textContent = "🔔 " + message;
+  box.textContent = "●  " + message;
   box.style.display = "block";
 
   clearTimeout(notificationTimeout);
 
   notificationTimeout = setTimeout(() => {
     box.style.display = "none";
-  }, 3500);
+  },3500);
 }
 
 /* ==================================
@@ -1023,12 +1759,15 @@ function saveGame() {
   if (!GAME.started) return;
 
   const data = {
-    difficulty: GAME.difficulty,
-    money: GAME.money,
-    debt: GAME.debt,
-    debtPayment: GAME.debtPayment,
-    day: GAME.day,
-    minutes: GAME.minutes
+    difficulty:GAME.difficulty,
+    money:GAME.money,
+    debt:GAME.debt,
+    debtPayment:GAME.debtPayment,
+    day:GAME.day,
+    minutes:GAME.minutes,
+    hunger:GAME.hunger,
+    thirst:GAME.thirst,
+    energy:GAME.energy
   };
 
   localStorage.setItem("debtline_save",JSON.stringify(data));
@@ -1051,12 +1790,15 @@ function loadGame() {
 
     createMenu();
     updateClock();
+    updateDesktopInfo();
+    updateSurvival();
     openApp("wallet");
 
     notify("Spielstand geladen.");
 
     return true;
   } catch(e) {
+    console.error("Spielstand konnte nicht geladen werden:",e);
     return false;
   }
 }
@@ -1073,15 +1815,15 @@ function formatMoney(value) {
 }
 
 function getTimeString() {
-  const h = Math.floor(GAME.minutes / 60);
-  const m = GAME.minutes % 60;
+  const h = Math.floor(GAME.minutes/60);
+  const m = GAME.minutes%60;
 
-  return String(h).padStart(2,"0") + ":" +
+  return String(h).padStart(2,"0")+":"+
          String(m).padStart(2,"0");
 }
 
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
+document.addEventListener("keydown",e => {
+  if (e.key==="Escape") {
     document.getElementById("startMenu").classList.add("hidden");
   }
 });
@@ -1090,9 +1832,9 @@ document.addEventListener("keydown", e => {
    INITIALIZATION
 ================================== */
 
-// Die erste Version startet bewusst mit
-// einem neuen Spiel. Spielstände werden
-// bereits lokal gespeichert.
+// Die erste Version startet mit einem neuen Spiel.
+// Der lokale Speicher wird bereits verwendet.
+// Die Ladefunktion bleibt für die nächste Version verfügbar.
 
 </script>
 </body>
