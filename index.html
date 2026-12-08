@@ -1,0 +1,1099 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEBTLINE OS</title>
+<style>
+:root {
+  --blue: #245edb;
+  --dark-blue: #123b8d;
+  --window: #ece9d8;
+  --border: #083c9b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 12px;
+  background: #245caa;
+  user-select: none;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+.hidden { display: none !important; }
+
+/* BOOT / START SCREEN */
+
+#startScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: linear-gradient(145deg,#07152f,#153b79 60%,#050d20);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.start-card {
+  width: min(460px,92vw);
+  padding: 36px;
+  border: 1px solid #5d8bd2;
+  background: rgba(8,20,48,.94);
+  box-shadow: 0 20px 70px #0009;
+}
+
+.logo {
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #8bb9fa;
+  letter-spacing: 3px;
+  font-size: 10px;
+  margin-bottom: 32px;
+}
+
+.difficulty {
+  width: 100%;
+  padding: 13px;
+  margin: 6px 0;
+  text-align: left;
+  border: 1px solid #456a9e;
+  background: #132d53;
+  color: white;
+  font-size: 13px;
+}
+
+.difficulty:hover, .difficulty.selected {
+  background: #245db0;
+  border-color: #9dc6ff;
+}
+
+#startGame {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(#4d9bff,#1453c4);
+  border: 1px solid #91c5ff;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* DESKTOP */
+
+#desktop {
+  position: fixed;
+  inset: 0 0 36px 0;
+  background:
+    radial-gradient(ellipse at 70% 65%,#68a9c8 0%,transparent 35%),
+    linear-gradient(150deg,#164a86,#3988b0 55%,#16477a);
+  overflow: hidden;
+}
+
+.desktop-label {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  color: #ffffff80;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+#icons {
+  display: grid;
+  grid-template-columns: 82px;
+  grid-auto-rows: 90px;
+  padding: 12px;
+  gap: 3px;
+  width: 100px;
+}
+
+.desktop-icon {
+  width: 78px;
+  height: 83px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: white;
+  text-shadow: 1px 2px 3px #000;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.desktop-icon:hover {
+  background: #ffffff22;
+  border: 1px dotted white;
+}
+
+.desktop-icon .emoji {
+  font-size: 31px;
+  filter: drop-shadow(2px 2px 2px #0006);
+}
+
+.desktop-icon span:last-child {
+  text-align: center;
+  font-size: 11px;
+}
+
+/* TASKBAR */
+
+#taskbar {
+  position: fixed;
+  bottom: 0;
+  height: 36px;
+  width: 100%;
+  z-index: 9000;
+  background: linear-gradient(#3986ed,#1554bd 50%,#1044a5);
+  border-top: 1px solid #76b8ff;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  gap: 4px;
+}
+
+#startButton {
+  height: 30px;
+  min-width: 90px;
+  border-radius: 0 12px 12px 0;
+  border: 1px solid #77c66c;
+  background: linear-gradient(#72c85c,#267c28);
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+  text-shadow: 1px 1px #164c17;
+}
+
+#taskApps {
+  flex: 1;
+  display: flex;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.task-app {
+  min-width: 100px;
+  max-width: 180px;
+  height: 28px;
+  color: white;
+  background: linear-gradient(#4487d7,#2457a9);
+  border: 1px solid #78a7e6;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.task-app.active {
+  background: linear-gradient(#17417f,#326fc3);
+  border-color: #a4c9ff;
+}
+
+#clock {
+  min-width: 85px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  background: #1551a8;
+  border-left: 1px solid #76a8eb;
+  font-size: 11px;
+}
+
+/* START MENU */
+
+#startMenu {
+  position: fixed;
+  z-index: 9500;
+  bottom: 36px;
+  left: 3px;
+  width: 270px;
+  background: var(--window);
+  border: 2px solid #1753b5;
+  box-shadow: 4px 4px 12px #0007;
+}
+
+.menu-header {
+  padding: 17px;
+  background: linear-gradient(#4289e5,#1549a0);
+  color: white;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  cursor: pointer;
+}
+
+.menu-item:hover { background: #c8dafa; }
+
+.menu-item b { font-size: 13px; }
+
+/* WINDOWS */
+
+.game-window {
+  position: absolute;
+  left: 150px;
+  top: 70px;
+  width: 620px;
+  height: 430px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100% - 15px);
+  min-width: 280px;
+  min-height: 180px;
+  background: var(--window);
+  border: 2px solid var(--border);
+  box-shadow: 4px 5px 12px #0007;
+  display: flex;
+  flex-direction: column;
+}
+
+.titlebar {
+  height: 28px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg,#1250b8,#3987eb);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 4px 3px 8px;
+  font-weight: bold;
+  cursor: move;
+}
+
+.window-controls { display: flex; gap: 3px; }
+
+.win-control {
+  width: 21px;
+  height: 20px;
+  border: 1px solid white;
+  background: linear-gradient(#8db8ef,#2457b0);
+  color: white;
+  font-weight: bold;
+  padding: 0;
+}
+
+.win-control.close {
+  background: linear-gradient(#f28d7e,#c52a20);
+}
+
+.window-menu {
+  height: 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 10px;
+  background: #ece9d8;
+  border-bottom: 1px solid #c5c2b5;
+}
+
+.window-content {
+  flex: 1;
+  padding: 18px;
+  overflow: auto;
+  background: #f4f3ec;
+  color: #222;
+  user-select: text;
+}
+
+.window-content h2 { margin-top: 0; }
+
+.info-panel {
+  background: white;
+  border: 1px solid #aaa;
+  padding: 13px;
+  margin: 10px 0;
+}
+
+.placeholder {
+  text-align: center;
+  padding: 45px 10px;
+  color: #777;
+}
+
+.placeholder .big { font-size: 42px; }
+
+.window-status {
+  padding: 4px 8px;
+  height: 22px;
+  border-top: 1px solid #ccc;
+  background: #ece9d8;
+  color: #555;
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+button.old-button {
+  background: linear-gradient(#fff,#ddd);
+  border: 1px solid #777;
+  padding: 6px 14px;
+}
+
+button.old-button:hover { background: #dceaff; }
+
+#notification {
+  position: fixed;
+  right: 12px;
+  bottom: 48px;
+  z-index: 9800;
+  padding: 12px 18px;
+  background: #fffbe4;
+  border: 1px solid #b2a56b;
+  box-shadow: 2px 3px 8px #0005;
+  max-width: 280px;
+  display: none;
+}
+
+@media(max-width:600px) {
+  #icons {
+    grid-template-columns: 72px 72px;
+    grid-auto-rows: 78px;
+  }
+  .game-window {
+    left: 5px !important;
+    top: 5px !important;
+    width: calc(100vw - 10px) !important;
+    height: calc(100% - 10px) !important;
+  }
+  .task-app { min-width: 42px; font-size: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+
+<div id="startScreen">
+  <div class="start-card">
+    <div class="logo">DEBTLINE</div>
+    <div class="subtitle">FINANCIAL SURVIVAL SIMULATOR</div>
+    <p>Wähle deinen Schwierigkeitsgrad.</p>
+
+    <button class="difficulty selected" data-level="easy">
+      🟢 LEICHT
+    </button>
+    <button class="difficulty" data-level="normal">
+      🔵 NORMAL
+    </button>
+    <button class="difficulty" data-level="hard">
+      🟠 HARD
+    </button>
+    <button class="difficulty" data-level="nightmare">
+      🔴 NIGHTMARE
+    </button>
+
+    <button id="startGame">SYSTEM STARTEN →</button>
+    <p style="font-size:10px;color:#8daed8;margin-top:22px">
+      DEBTOS 2004 · VERSION 0.1
+    </p>
+  </div>
+</div>
+
+<!-- DESKTOP -->
+
+<div id="desktop" class="hidden">
+
+  <div id="icons">
+
+    <div class="desktop-icon" data-app="wallet">
+      <span class="emoji">💰</span>
+      <span>Wallet</span>
+    </div>
+
+    <div class="desktop-icon" data-app="tradex">
+      <span class="emoji">📈</span>
+      <span>TradeX</span>
+    </div>
+
+    <div class="desktop-icon" data-app="news">
+      <span class="emoji">📰</span>
+      <span>DailyWire</span>
+    </div>
+
+    <div class="desktop-icon" data-app="food">
+      <span class="emoji">🍔</span>
+      <span>GigaRando</span>
+    </div>
+
+    <div class="desktop-icon" data-app="work">
+      <span class="emoji">💼</span>
+      <span>WorkHub</span>
+    </div>
+
+    <div class="desktop-icon" data-app="stats">
+      <span class="emoji">📊</span>
+      <span>LifeStats</span>
+    </div>
+
+    <div class="desktop-icon" data-app="sleep">
+      <span class="emoji">🌙</span>
+      <span>Sleep</span>
+    </div>
+
+    <div class="desktop-icon" data-app="mail">
+      <span class="emoji">✉️</span>
+      <span>Mailbox</span>
+    </div>
+
+  </div>
+
+  <div class="desktop-label">DEBTOS 2004</div>
+</div>
+
+<!-- TASKBAR -->
+
+<div id="taskbar" class="hidden">
+  <button id="startButton">⊞ Start</button>
+  <div id="taskApps"></div>
+  <div id="clock">
+    <span id="clockTime">08:00</span>
+    <span id="clockDate">Tag 1</span>
+  </div>
+</div>
+
+<!-- START MENU -->
+
+<div id="startMenu" class="hidden">
+  <div class="menu-header">DEBTOS 2004</div>
+  <div id="menuItems"></div>
+  <div style="padding:10px;background:#d4d0c4;border-top:1px solid #aaa">
+    <button class="old-button" onclick="location.reload()">Abmelden</button>
+  </div>
+</div>
+
+<div id="notification"></div>
+
+<script>
+/* ==================================
+   DEBTLINE - CORE SYSTEM
+================================== */
+
+const APPS = {
+  wallet: {
+    name: "Wallet",
+    icon: "💰",
+    description: "Finanzübersicht"
+  },
+  tradex: {
+    name: "TradeX",
+    icon: "📈",
+    description: "Aktienhandel"
+  },
+  news: {
+    name: "DailyWire",
+    icon: "📰",
+    description: "Wirtschaftsnachrichten"
+  },
+  food: {
+    name: "GigaRando",
+    icon: "🍔",
+    description: "Lebensmittel"
+  },
+  work: {
+    name: "WorkHub",
+    icon: "💼",
+    description: "Arbeitsaufträge"
+  },
+  stats: {
+    name: "LifeStats",
+    icon: "📊",
+    description: "Spielerstatus"
+  },
+  sleep: {
+    name: "Sleep",
+    icon: "🌙",
+    description: "Schlaf und Tagesabschluss"
+  },
+  mail: {
+    name: "Mailbox",
+    icon: "✉️",
+    description: "Nachrichten"
+  }
+};
+
+const DIFFICULTIES = {
+  easy: {
+    name: "Leicht",
+    money: 2000,
+    debt: 1000
+  },
+  normal: {
+    name: "Normal",
+    money: 1000,
+    debt: 2500
+  },
+  hard: {
+    name: "Hard",
+    money: 500,
+    debt: 4000
+  },
+  nightmare: {
+    name: "Nightmare",
+    money: 200,
+    debt: 6000
+  }
+};
+
+const GAME = {
+  started: false,
+  difficulty: "easy",
+  money: 0,
+  debt: 25000,
+  debtPayment: 1000,
+  day: 1,
+  minutes: 480,
+  speed: 2,
+  paused: false,
+  windows: {},
+  activeWindow: null,
+  nextZ: 10
+};
+
+/* ==================================
+   START SCREEN
+================================== */
+
+let selectedDifficulty = "easy";
+
+document.querySelectorAll(".difficulty").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".difficulty")
+      .forEach(b => b.classList.remove("selected"));
+
+    button.classList.add("selected");
+    selectedDifficulty = button.dataset.level;
+  });
+});
+
+document.getElementById("startGame").onclick = startGame;
+
+function startGame() {
+  const d = DIFFICULTIES[selectedDifficulty];
+
+  GAME.started = true;
+  GAME.difficulty = selectedDifficulty;
+  GAME.money = d.money;
+  GAME.debtPayment = d.debt;
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("desktop").classList.remove("hidden");
+  document.getElementById("taskbar").classList.remove("hidden");
+
+  createMenu();
+
+  notify("Willkommen bei DEBTOS 2004!");
+
+  saveGame();
+  updateClock();
+
+  openApp("wallet");
+}
+
+/* ==================================
+   CLOCK SYSTEM
+================================== */
+
+function updateClock() {
+  const h = Math.floor(GAME.minutes / 60);
+  const m = GAME.minutes % 60;
+
+  document.getElementById("clockTime").textContent =
+    String(h).padStart(2,"0") + ":" +
+    String(m).padStart(2,"0");
+
+  document.getElementById("clockDate").textContent =
+    "Tag " + GAME.day;
+}
+
+function advanceTime(minutes) {
+  if (!GAME.started) return;
+
+  GAME.minutes += minutes;
+
+  while (GAME.minutes >= 1440) {
+    GAME.minutes -= 1440;
+    GAME.day++;
+
+    notify("Ein neuer Tag beginnt! Tag " + GAME.day);
+  }
+
+  updateClock();
+  saveGame();
+}
+
+setInterval(() => {
+  if (!GAME.started || GAME.paused) return;
+  if (document.hidden) return;
+
+  advanceTime(GAME.speed);
+}, 1000);
+
+/* ==================================
+   WINDOW SYSTEM
+================================== */
+
+function openApp(id) {
+  if (!APPS[id]) return;
+
+  let existing = GAME.windows[id];
+
+  if (existing) {
+    existing.style.display = "flex";
+    focusWindow(id);
+    return;
+  }
+
+  const app = APPS[id];
+
+  const win = document.createElement("div");
+  win.className = "game-window";
+  win.dataset.app = id;
+
+  const offset = Object.keys(GAME.windows).length * 24;
+
+  win.style.left = (140 + offset) + "px";
+  win.style.top = (55 + offset) + "px";
+  win.style.zIndex = ++GAME.nextZ;
+
+  win.innerHTML = `
+    <div class="titlebar">
+      <span>${app.icon} ${app.name}</span>
+      <div class="window-controls">
+        <button class="win-control minimize">_</button>
+        <button class="win-control maximize">□</button>
+        <button class="win-control close">X</button>
+      </div>
+    </div>
+    <div class="window-menu">
+      <span>Datei</span>
+      <span>Bearbeiten</span>
+      <span>Ansicht</span>
+      <span>Hilfe</span>
+    </div>
+    <div class="window-content">
+      ${getAppContent(id)}
+    </div>
+    <div class="window-status">
+      DEBTOS SYSTEM · ${app.description}
+    </div>
+  `;
+
+  document.getElementById("desktop").appendChild(win);
+
+  GAME.windows[id] = win;
+
+  win.addEventListener("mousedown", () => focusWindow(id));
+
+  win.querySelector(".close").onclick = () => closeApp(id);
+
+  win.querySelector(".minimize").onclick = () => minimizeApp(id);
+
+  win.querySelector(".maximize").onclick = () => {
+    if (win.dataset.maximized === "true") {
+      win.style.left = win.dataset.oldLeft;
+      win.style.top = win.dataset.oldTop;
+      win.style.width = win.dataset.oldWidth;
+      win.style.height = win.dataset.oldHeight;
+      win.dataset.maximized = "false";
+    } else {
+      win.dataset.oldLeft = win.style.left;
+      win.dataset.oldTop = win.style.top;
+      win.dataset.oldWidth = win.style.width;
+      win.dataset.oldHeight = win.style.height;
+
+      win.style.left = "0";
+      win.style.top = "0";
+      win.style.width = "100%";
+      win.style.height = "100%";
+      win.dataset.maximized = "true";
+    }
+  };
+
+  makeDraggable(win);
+  createTaskButton(id);
+  focusWindow(id);
+}
+
+function focusWindow(id) {
+  const win = GAME.windows[id];
+  if (!win) return;
+
+  win.style.zIndex = ++GAME.nextZ;
+  GAME.activeWindow = id;
+
+  document.querySelectorAll(".task-app").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.app === id);
+  });
+}
+
+function closeApp(id) {
+  const win = GAME.windows[id];
+  if (!win) return;
+
+  win.remove();
+  delete GAME.windows[id];
+
+  const button = document.querySelector(
+    `.task-app[data-app="${id}"]`
+  );
+
+  if (button) button.remove();
+
+  GAME.activeWindow = null;
+}
+
+function minimizeApp(id) {
+  const win = GAME.windows[id];
+  if (!win) return;
+
+  win.style.display = "none";
+
+  const btn = document.querySelector(
+    `.task-app[data-app="${id}"]`
+  );
+
+  if (btn) btn.classList.remove("active");
+}
+
+function createTaskButton(id) {
+  const btn = document.createElement("button");
+  btn.className = "task-app";
+  btn.dataset.app = id;
+  btn.textContent = APPS[id].icon + " " + APPS[id].name;
+
+  btn.onclick = () => {
+    const win = GAME.windows[id];
+
+    if (win.style.display === "none") {
+      win.style.display = "flex";
+      focusWindow(id);
+    } else if (GAME.activeWindow === id) {
+      minimizeApp(id);
+    } else {
+      focusWindow(id);
+    }
+  };
+
+  document.getElementById("taskApps").appendChild(btn);
+}
+
+/* ==================================
+   DRAGGABLE WINDOWS
+================================== */
+
+function makeDraggable(win) {
+  const bar = win.querySelector(".titlebar");
+
+  let dragging = false;
+  let startX, startY, originalX, originalY;
+
+  bar.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    if (win.dataset.maximized === "true") return;
+
+    dragging = true;
+
+    startX = e.clientX;
+    startY = e.clientY;
+    originalX = win.offsetLeft;
+    originalY = win.offsetTop;
+
+    bar.setPointerCapture(e.pointerId);
+  });
+
+  bar.addEventListener("pointermove", e => {
+    if (!dragging) return;
+
+    const x = originalX + e.clientX - startX;
+    const y = originalY + e.clientY - startY;
+
+    win.style.left = Math.max(
+      0, Math.min(x, window.innerWidth - 80)
+    ) + "px";
+
+    win.style.top = Math.max(
+      0, Math.min(y, window.innerHeight - 80)
+    ) + "px";
+  });
+
+  bar.addEventListener("pointerup", () => dragging = false);
+  bar.addEventListener("pointercancel", () => dragging = false);
+}
+
+/* ==================================
+   APP CONTENT
+================================== */
+
+function getAppContent(id) {
+  switch(id) {
+
+    case "wallet":
+      return `
+        <h2>💰 Wallet</h2>
+        <p>Deine finanzielle Übersicht.</p>
+        <div class="info-panel">
+          <small>VERFÜGBARES GUTHABEN</small>
+          <h1 id="walletBalance">${formatMoney(GAME.money)}</h1>
+        </div>
+        <div class="info-panel">
+          <b>Schulden</b>
+          <h2>${formatMoney(GAME.debt)}</h2>
+          <small>Wöchentliche Rate: ${formatMoney(GAME.debtPayment)}</small>
+        </div>
+        <p>Transaktionshistorie</p>
+        <div class="info-panel">
+          Dein Konto wurde eröffnet.
+        </div>
+      `;
+
+    case "tradex":
+      return `
+        <h2>📈 TradeX</h2>
+        <p>Willkommen an der Börse.</p>
+        <div class="info-panel">
+          <b>Aktienhandel</b>
+          <p>Das Börsensystem wird in Phase 3 integriert.</p>
+          <p>Geplant: 100 Unternehmen, Watchlist,
+          Kursdiagramme und Limitorders.</p>
+        </div>
+      `;
+
+    case "news":
+      return `
+        <h2>📰 DailyWire</h2>
+        <p>Wirtschaftsnachrichten und Marktberichte.</p>
+        <div class="info-panel">
+          <b>Willkommen bei DailyWire</b>
+          <p>Aktuelle Nachrichten werden in einer
+          späteren Entwicklungsphase integriert.</p>
+        </div>
+      `;
+
+    case "food":
+      return `
+        <h2>🍔 GigaRando</h2>
+        <p>Dein Lebensmittel-Lieferdienst.</p>
+        <div class="info-panel">
+          Noch keine Produkte verfügbar.
+          <p>Der Shop wird in Phase 4 integriert.</p>
+        </div>
+      `;
+
+    case "work":
+      return `
+        <h2>💼 WorkHub</h2>
+        <p>Finde Aufträge und verdiene Geld.</p>
+        <div class="info-panel">
+          <b>Keine aktiven Aufträge</b>
+          <p>Das Auftragssystem folgt in Phase 4.</p>
+        </div>
+      `;
+
+    case "stats":
+      return `
+        <h2>📊 LifeStats</h2>
+        <p>Dein aktueller Zustand.</p>
+        <div class="info-panel">
+          <b>Hunger</b>
+          <p>100 / 100</p>
+          <b>Durst</b>
+          <p>100 / 100</p>
+          <b>Energie</b>
+          <p>100 / 100</p>
+        </div>
+      `;
+
+    case "sleep":
+      return `
+        <h2>🌙 Sleep</h2>
+        <p>Beende deinen aktuellen Tag.</p>
+        <div class="info-panel">
+          <p>Dein Schlafsystem wird später integriert.</p>
+          <p>Aktuelle Uhrzeit: ${getTimeString()}</p>
+          <button class="old-button" onclick="notify('Schlafsystem folgt in Phase 4.')">
+            Schlafen
+          </button>
+        </div>
+      `;
+
+    case "mail":
+      return `
+        <h2>✉️ Mailbox</h2>
+        <p>Dein Posteingang.</p>
+        <div class="info-panel">
+          <b>Willkommen bei DEBTOS!</b>
+          <p>Ab jetzt erreichst du hier deine Nachrichten.</p>
+          <small>System · Heute</small>
+        </div>
+      `;
+  }
+
+  return "";
+}
+
+/* ==================================
+   START MENU
+================================== */
+
+function createMenu() {
+  const container = document.getElementById("menuItems");
+
+  Object.keys(APPS).forEach(id => {
+    const app = APPS[id];
+
+    const item = document.createElement("div");
+    item.className = "menu-item";
+
+    item.innerHTML = `
+      <span style="font-size:24px">${app.icon}</span>
+      <div>
+        <b>${app.name}</b><br>
+        <small>${app.description}</small>
+      </div>
+    `;
+
+    item.onclick = () => {
+      openApp(id);
+      document.getElementById("startMenu").classList.add("hidden");
+    };
+
+    container.appendChild(item);
+  });
+}
+
+document.getElementById("startButton").onclick = () => {
+  document.getElementById("startMenu")
+    .classList.toggle("hidden");
+};
+
+document.querySelectorAll(".desktop-icon").forEach(icon => {
+  icon.addEventListener("dblclick", () => {
+    openApp(icon.dataset.app);
+  });
+
+  icon.addEventListener("click", () => {
+    document.querySelectorAll(".desktop-icon")
+      .forEach(i => i.style.background = "");
+    icon.style.background = "#ffffff30";
+  });
+});
+
+/* ==================================
+   NOTIFICATIONS
+================================== */
+
+let notificationTimeout;
+
+function notify(message) {
+  const box = document.getElementById("notification");
+
+  box.textContent = "🔔 " + message;
+  box.style.display = "block";
+
+  clearTimeout(notificationTimeout);
+
+  notificationTimeout = setTimeout(() => {
+    box.style.display = "none";
+  }, 3500);
+}
+
+/* ==================================
+   SAVE SYSTEM
+================================== */
+
+function saveGame() {
+  if (!GAME.started) return;
+
+  const data = {
+    difficulty: GAME.difficulty,
+    money: GAME.money,
+    debt: GAME.debt,
+    debtPayment: GAME.debtPayment,
+    day: GAME.day,
+    minutes: GAME.minutes
+  };
+
+  localStorage.setItem("debtline_save",JSON.stringify(data));
+}
+
+function loadGame() {
+  try {
+    const data = JSON.parse(
+      localStorage.getItem("debtline_save")
+    );
+
+    if (!data) return false;
+
+    Object.assign(GAME,data);
+    GAME.started = true;
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("desktop").classList.remove("hidden");
+    document.getElementById("taskbar").classList.remove("hidden");
+
+    createMenu();
+    updateClock();
+    openApp("wallet");
+
+    notify("Spielstand geladen.");
+
+    return true;
+  } catch(e) {
+    return false;
+  }
+}
+
+/* ==================================
+   HELPERS
+================================== */
+
+function formatMoney(value) {
+  return new Intl.NumberFormat("de-DE",{
+    style:"currency",
+    currency:"EUR"
+  }).format(value);
+}
+
+function getTimeString() {
+  const h = Math.floor(GAME.minutes / 60);
+  const m = GAME.minutes % 60;
+
+  return String(h).padStart(2,"0") + ":" +
+         String(m).padStart(2,"0");
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.getElementById("startMenu").classList.add("hidden");
+  }
+});
+
+/* ==================================
+   INITIALIZATION
+================================== */
+
+// Die erste Version startet bewusst mit
+// einem neuen Spiel. Spielstände werden
+// bereits lokal gespeichert.
+
+</script>
+</body>
+</html>
